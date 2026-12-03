@@ -273,32 +273,25 @@ img { display: block; max-width: 100%; }
     <h1 class="brand">ESTILINGADO</h1>
     <p class="tagline">ARREMESSO • PRECISÃO • ESTRATÉGIA</p>
 
-    <a class="play" href="#jogo" data-abrir-jogo>
+    <a class="play" href="#jogo" data-abrir-jogo data-modo="jogo">
       <span class="glyph" aria-hidden="true">▶</span>
       <span>JOGAR AGORA</span>
     </a>
-    <p class="hint">Escolha entre IA ou 2 jogadores dentro da partida.</p>
   </section>
 
   <nav class="modes" aria-label="Outros modos de jogo">
-    <a class="mode training" href="#jogo" data-abrir-jogo>
+    <a class="mode training" href="#jogo" data-abrir-jogo data-modo="treino">
       <span class="glyph" aria-hidden="true">◎</span>
       <div><strong>Arena de Treino</strong><br><small>Pratique sem pressão</small></div>
-    </a>
-    <a class="mode free" href="#jogo" data-abrir-jogo>
-      <span class="glyph" aria-hidden="true">⚔</span>
-      <div><strong>Jogo Livre</strong><br><small>Partida rápida</small></div>
     </a>
   </nav>
 
   <h2 class="section-title">Em breve</h2>
   <section class="soon" aria-label="Recursos em planejamento">
-    <a class="soon-item" href="telas/campanha/index.html"><span class="glyph" aria-hidden="true">⚑</span><span>Campanha<em>Planejamento</em></span></a>
     <a class="soon-item" href="telas/eventos/index.html"><span class="glyph" aria-hidden="true">📅</span><span>Eventos<em>Planejamento</em></span></a>
-    <a class="soon-item" href="telas/cla/index.html"><span class="glyph" aria-hidden="true">♟</span><span>Clã<em>Planejamento</em></span></a>
     <a class="soon-item" href="telas/ranking/index.html"><span class="glyph" aria-hidden="true">🏆</span><span>Ranking<em>Planejamento</em></span></a>
+    <a class="soon-item" href="telas/cla/index.html"><span class="glyph" aria-hidden="true">♟</span><span>Clã<em>Planejamento</em></span></a>
     <a class="soon-item" href="telas/loja/index.html"><span class="glyph" aria-hidden="true">🛒</span><span>Loja<em>Planejamento</em></span></a>
-    <a class="soon-item" href="telas/passe/index.html"><span class="glyph" aria-hidden="true">♛</span><span>Passe<em>Planejamento</em></span></a>
   </section>
 
 </main><div id="jogo" class="overlay" hidden><button type="button" class="back" id="voltar">‹ Início</button><iframe id="frame" title="Jogo ESTILINGADO" data-src="&lt;!doctype html&gt;
@@ -3117,24 +3110,44 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
 
 <nav class="bottom" aria-label="Barra inferior">
   <a aria-current="page" href="index.html"><span class="glyph" aria-hidden="true">⌂</span>Início</a>
-  <a href="telas/campanha/index.html"><span class="glyph" aria-hidden="true">⚑</span>Campanha</a>
+  <a href="telas/eventos/index.html"><span class="glyph" aria-hidden="true">📅</span>Eventos</a>
   <a href="telas/ranking/index.html"><span class="glyph" aria-hidden="true">🏆</span>Ranking</a>
-  <a href="telas/perfil/index.html"><span class="glyph" aria-hidden="true">👤</span>Perfil</a>
+  <a href="telas/cla/index.html"><span class="glyph" aria-hidden="true">♟</span>Clã</a>
+  <a href="telas/loja/index.html"><span class="glyph" aria-hidden="true">🛒</span>Loja</a>
 </nav>
 <script>
 (function () {
   var overlay = document.getElementById('jogo');
   var frame = document.getElementById('frame');
   var voltar = document.getElementById('voltar');
+  var pendentes = [];
+  // Cliques nos botões do próprio jogo, em sequência, para chegar direto ao destino.
+  var MODOS = {
+    jogo: ['modeGameBtn'],
+    treino: ['modeGameBtn', 'testArenaOpenBtn']
+  };
   function abrir(e) {
     e.preventDefault();
+    pendentes = (MODOS[this.getAttribute('data-modo')] || []).slice();
     frame.srcdoc = frame.getAttribute('data-src');
     overlay.hidden = false;
   }
   function fechar() {
+    pendentes = [];
     frame.srcdoc = '';
     overlay.hidden = true;
   }
+  function proximo() {
+    var doc = frame.contentDocument;
+    var id = pendentes.shift();
+    var botao = doc && id && doc.getElementById(id);
+    if (botao) botao.click();
+    if (pendentes.length) setTimeout(proximo, 350);
+  }
+  frame.addEventListener('load', function () {
+    if (!pendentes.length || !frame.srcdoc) return;
+    setTimeout(proximo, 150);
+  });
   document.querySelectorAll('[data-abrir-jogo]').forEach(function (a) {
     a.addEventListener('click', abrir);
   });

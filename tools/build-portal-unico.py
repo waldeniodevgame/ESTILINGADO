@@ -39,8 +39,8 @@ def main() -> int:
         print("ERRO: o jogo tem referências externas:", external[:5], file=sys.stderr)
         return 1
 
-    if page.count(GAME_HREF) != 3:
-        print("ERRO: esperava 3 botões para o jogo, achei", page.count(GAME_HREF), file=sys.stderr)
+    if page.count(GAME_HREF) != 2:
+        print("ERRO: esperava 2 botões para o jogo, achei", page.count(GAME_HREF), file=sys.stderr)
         return 1
 
     svg_b64 = base64.b64encode((ROOT / "assets/img/portal/arena.svg").read_bytes()).decode("ascii")
@@ -65,15 +65,34 @@ def main() -> int:
   var overlay = document.getElementById('jogo');
   var frame = document.getElementById('frame');
   var voltar = document.getElementById('voltar');
+  var pendentes = [];
+  // Cliques nos botões do próprio jogo, em sequência, para chegar direto ao destino.
+  var MODOS = {
+    jogo: ['modeGameBtn'],
+    treino: ['modeGameBtn', 'testArenaOpenBtn']
+  };
   function abrir(e) {
     e.preventDefault();
+    pendentes = (MODOS[this.getAttribute('data-modo')] || []).slice();
     frame.srcdoc = frame.getAttribute('data-src');
     overlay.hidden = false;
   }
   function fechar() {
+    pendentes = [];
     frame.srcdoc = '';
     overlay.hidden = true;
   }
+  function proximo() {
+    var doc = frame.contentDocument;
+    var id = pendentes.shift();
+    var botao = doc && id && doc.getElementById(id);
+    if (botao) botao.click();
+    if (pendentes.length) setTimeout(proximo, 350);
+  }
+  frame.addEventListener('load', function () {
+    if (!pendentes.length || !frame.srcdoc) return;
+    setTimeout(proximo, 150);
+  });
   document.querySelectorAll('[data-abrir-jogo]').forEach(function (a) {
     a.addEventListener('click', abrir);
   });
