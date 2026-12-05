@@ -90,3 +90,190 @@ small {
 @media (max-width: 700px) {
   button, select { min-height: 44px; }
 }
+
+/* ---------- Tela de seleção: sem sobreposição e sem barras de rolagem visíveis ----------
+   Rolagem por toque e roda continua funcionando; só a barra some. */
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+}
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Cartão de seleção ocupa a janela: cabeçalho, colunas (área que sobra), regras e rodapé */
+#welcomeOverlay {
+  overflow: hidden !important;
+  padding: 0 !important;
+}
+#welcomeOverlay .welcome-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  box-sizing: border-box !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  overflow: hidden !important;
+}
+
+/* Colunas: três painéis lado a lado, cada um com sua própria rolagem invisível */
+#welcomeOverlay .selection-columns {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, .85fr) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+#welcomeOverlay .selection-columns > * {
+  grid-row: 1 !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  box-sizing: border-box !important;
+}
+
+/* Rodapé e regras do rival ficam no fluxo, nunca por cima das caixas */
+#welcomeOverlay .selection-footer {
+  position: static !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+}
+#welcomeOverlay .rival-settings {
+  position: static !important;
+  max-height: 96px !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+}
+
+/* Grade de criaturas com a altura que sobrar, em vez de estourar o painel */
+#welcomeOverlay .pick-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+}
+#welcomeOverlay .pick-card {
+  min-height: 0 !important;
+}
+
+/* Filhos do cartão de seleção: cada um ocupa a largura inteira, em ordem vertical */
+#welcomeOverlay .welcome-card > * {
+  grid-column: 1 / -1 !important;
+  grid-row: auto !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+#welcomeOverlay .selection-tabs {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  gap: 8px !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+#welcomeOverlay .selection-tabs > *:first-child {
+  min-height: 40px !important;
+  height: auto !important;
+  flex-wrap: wrap;
+  overflow: visible !important;
+}
+#welcomeOverlay .selection-tabs > *:not(.selection-columns) {
+  grid-column: 1 !important;
+}
+#welcomeOverlay .selection-tabs .selection-columns {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+}
+
+/* Abas Selecionar time / Tutorial: faixa horizontal com altura própria */
+#welcomeOverlay .selection-tabs {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  height: auto !important;
+  grid-row: auto !important;
+  grid-template-rows: none !important;
+  overflow: visible !important;
+}
+#welcomeOverlay .selection-tabs > button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-height: 40px !important;
+  height: auto !important;
+  padding: 8px 14px !important;
+}
+
+/* Celular: as três caixas empilham numa coluna que rola sem barra aparente */
+@media (max-width: 700px) {
+  #welcomeOverlay .welcome-card > div {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+  }
+  #welcomeOverlay .selection-columns {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  #welcomeOverlay .selection-columns > * {
+    display: block !important;
+    margin-bottom: 8px !important;
+    position: static !important;
+    inset: auto !important;
+  }
+  #welcomeOverlay .selection-columns > * {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  #welcomeOverlay #teamPicker {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    max-height: none !important;
+  }
+  #welcomeOverlay .team-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #welcomeOverlay .team-slot {
+    min-height: 0 !important;
+  }
+  #welcomeOverlay .team-slot .portrait {
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
+
+/* Celular: a tela inteira rola (barra oculta), sem altura fixa que faça as caixas se cortarem */
+@media (max-width: 700px) {
+  #welcomeOverlay {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  #welcomeOverlay .welcome-card {
+    height: auto !important;
+    max-height: none !important;
+    grid-template-rows: none !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    overflow: visible !important;
+  }
+  #welcomeOverlay .welcome-card > div,
+  #welcomeOverlay .selection-columns {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
