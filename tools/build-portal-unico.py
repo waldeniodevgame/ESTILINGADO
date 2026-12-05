@@ -5,7 +5,7 @@ Entradas (relativas à raiz do repositório):
   index.html                          home mobile (botões apontam para o jogo)
   assets/css/portal.css               estilo do portal
   assets/img/portal/arena.svg         arte do hero
-  TESTgordon/BATALHA_CENTRALIZADA.html build de batalha (sem dependências externas)
+  builds/ESTILINGADO_jogo_cara_nova.html build de batalha com o tema (gerada por build-cara-nova.py)
 
 Saída: builds/ESTILINGADO_portal_unico.html
 
@@ -30,7 +30,7 @@ def read(rel: str) -> str:
 def main() -> int:
     page = read("index.html")
     css = read("assets/css/portal.css")
-    game = read("TESTgordon/BATALHA_CENTRALIZADA.html")
+    game = read("builds/ESTILINGADO_jogo_cara_nova.html")
 
     # Nenhuma referência externa no jogo: senão o arquivo único quebraria.
     refs = re.findall(r'(?:src|href)="([^"]+)"', game)
@@ -54,10 +54,15 @@ def main() -> int:
     )
     page = page.replace(GAME_HREF, 'href="#jogo" data-abrir-jogo')
 
+    # Dentro do portal, o botão "‹ Início" fica por cima do topo do jogo:
+    # desloca o conteúdo do jogo para baixo só nesta cópia embutida.
+    game_no_portal = game.replace(
+        "</head>", "<style>html body{padding-top:56px !important}</style>\n</head>", 1
+    )
     overlay = (
         '<div id="jogo" class="overlay" hidden>'
         '<button type="button" class="back" id="voltar">‹ Início</button>'
-        f'<iframe id="frame" title="Jogo ESTILINGADO" data-src="{html.escape(game, quote=True)}"></iframe>'
+        f'<iframe id="frame" title="Jogo ESTILINGADO" data-src="{html.escape(game_no_portal, quote=True)}"></iframe>'
         "</div>"
     )
     script = """<script>

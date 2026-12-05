@@ -1,0 +1,92 @@
+/* ESTILINGADO — tema visual "cara nova" (camada de estilo, sem mudar motor nem personagens).
+   Paleta do Portal da Arena: noite roxa, pedra escura, molduras douradas.
+   Injetado pelo build de builds/ESTILINGADO_jogo_cara_nova.html. */
+
+:root {
+  color-scheme: dark;
+  --bg: #0a1030;
+  --panel: #1a1540;
+  --line: #c79a3a;
+  --text: #f8f7ff;
+  --muted: #c7c9e9;
+  --cyan: #00d4ff;
+  --pink: #ff6fb1;
+  --gold: #ffd34d;
+  --radius: 14px;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, #5a2aa8 0%, transparent 55%),
+    linear-gradient(180deg, #421b8f 0%, #0a1030 46%, #060a1d 100%) fixed !important;
+}
+
+/* Painéis: pedra escura com moldura dourada */
+.panel,
+.selection-panel,
+.squad-panel,
+.skills-panel,
+.hint-panel,
+.synergy-panel,
+.metric-panel,
+.log-panel,
+.welcome-card,
+.pick-card {
+  background: linear-gradient(160deg, #241c52, #15112f) !important;
+  border: 2px solid var(--line) !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 211, 77, .12) !important;
+}
+
+/* Títulos e rótulos */
+.eyebrow {
+  color: var(--gold) !important;
+  letter-spacing: .16em;
+}
+
+/* Botão principal: dourado como o JOGAR AGORA do portal */
+.primary-btn,
+#startBtn {
+  background: linear-gradient(160deg, #ffd34d, #ff9d16 60%, #d86f00) !important;
+  border: 2px solid #fff3b4 !important;
+  color: #2a1400 !important;
+  font-weight: 900 !important;
+  letter-spacing: .04em;
+  border-radius: 999px !important;
+  min-height: 48px;
+  box-shadow: 0 0 20px rgba(255, 183, 60, .45), 0 5px 0 #8a4300 !important;
+}
+
+/* Botões secundários e de texto: contorno dourado, alvo de toque de 48px */
+.text-btn,
+.icon-btn,
+.skill-btn,
+.test-arena-link,
+.mode-option {
+  border-color: var(--line) !important;
+  min-height: 48px;
+}
+.mode-option {
+  background: linear-gradient(160deg, #2b2360, #1a1540) !important;
+  border-radius: var(--radius) !important;
+}
+.mode-option strong { color: var(--gold); }
+
+/* Cards de criatura: moldura dourada com destaque no selecionado */
+.pick-card.selected,
+.pick-card[aria-pressed="true"],
+.team-slot {
+  border-color: var(--gold) !important;
+  box-shadow: 0 0 14px rgba(255, 211, 77, .35) !important;
+}
+
+/* Textos sobre fundo escuro: contraste mínimo */
+.panel-note,
+.hint-panel,
+small {
+  color: var(--muted) !important;
+}
+
+/* Alvos de toque maiores no celular, sem mudar a área da arena */
+@media (max-width: 700px) {
+  button, select { min-height: 44px; }
+}
