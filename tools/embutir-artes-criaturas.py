@@ -31,10 +31,11 @@ def main() -> int:
     if INI in game:
         game = re.sub(re.escape(INI) + r".*?" + re.escape(FIM), lambda m: bloco, game, count=1, flags=re.S)
     else:
-        alvo = "  function monsterArt("
+        alvo = "/* Artes de fantasia das criaturas (Notion)."
         if alvo not in game:
-            print("ERRO: monsterArt não encontrado", file=sys.stderr); return 1
-        game = game.replace(alvo, "  " + bloco + "\n" + alvo, 1)
+            print("ERRO: gancho das artes não encontrado", file=sys.stderr); return 1
+        i = game.index(alvo); ini = game.rfind("\n", 0, i) + 1
+        game = game[:ini] + "  " + bloco + "\n" + game[ini:]
     GAME.write_text(game, encoding="utf-8")
     print(f"ok: {16 - len(faltam)} artes embutidas" + (f"; faltam: {', '.join(faltam)}" if faltam else ""))
     return 0
