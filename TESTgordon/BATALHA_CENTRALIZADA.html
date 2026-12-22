@@ -1424,7 +1424,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   /* Vibração curta no celular nas batidas (Android; o Safari do iPhone ignora). */
   let lastBuzz = 0;
   function buzz(kind) {
-    const patterns = { hit: 25, combo: [30, 40, 30], death: 70, win: [80, 60, 120] };
+    const patterns = { hit: 50, combo: [50, 50, 50], death: 120, win: [120, 80, 200] };
     const pattern = patterns[kind];
     if (!pattern || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
     const now = performance.now();
