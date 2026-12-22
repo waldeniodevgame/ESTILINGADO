@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de vibração</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#101814;color:#eee;font-family:system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+  button{font-size:22px;padding:22px 30px;border-radius:14px;border:2px solid #5fd3a8;background:#1c2b24;color:#fff;width:100%;max-width:320px}
+  #info{font-size:18px;max-width:340px;line-height:1.4}
+</style>
+</head>
+<body>
+  <div id="info">Toque nos botões e veja se o celular vibra.</div>
+  <button onclick="vib(40,'Curta (40 ms)')">Curta</button>
+  <button onclick="vib(200,'Longa (200 ms)')">Longa</button>
+  <script>
+    const info = document.getElementById('info');
+    if (typeof navigator.vibrate !== 'function') {
+      info.textContent = 'Este navegador NÃO permite vibração. Abra no Google Chrome.';
+    }
+    function vib(ms, nome) {
+      if (typeof navigator.vibrate !== 'function') return;
+      const ok = navigator.vibrate(ms);
+      info.textContent = ok ? nome + ': pedido enviado. Se não vibrou, a vibração do celular está desligada.' : 'O navegador recusou a vibração.';
+    }
+  </script>
+</body>
+</html>
