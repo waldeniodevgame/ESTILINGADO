@@ -83,3 +83,4 @@
 - `TESTgordon/BATALHA_CENTRALIZADA.html`: o celular vibra nas batidas (50 ms), em padrão triplo nos combos, mais forte no KO e em sequência na vitória.
 - Funciona em Android; o Safari do iPhone ignora vibração. Nenhuma regra de jogo foi alterada.
 - Testado em Chromium 390×844: página sem erros e vibração disparada numa batida real da partida.
+- Todo toque na tela vibra de leve (35 ms), inclusive no início do arrasto.

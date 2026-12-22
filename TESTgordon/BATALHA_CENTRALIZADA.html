@@ -1424,14 +1424,16 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   /* Vibração curta no celular nas batidas (Android; o Safari do iPhone ignora). */
   let lastBuzz = 0;
   function buzz(kind) {
-    const patterns = { hit: 50, combo: [50, 50, 50], death: 120, win: [120, 80, 200] };
+    const patterns = { tap: 35, hit: 50, combo: [50, 50, 50], death: 120, win: [120, 80, 200] };
     const pattern = patterns[kind];
     if (!pattern || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
     const now = performance.now();
-    if (kind === 'hit' && now - lastBuzz < 80) return;
+    if ((kind === 'hit' || kind === 'tap') && now - lastBuzz < 80) return;
     lastBuzz = now;
     try { navigator.vibrate(pattern); } catch (_) {}
   }
+  /* Todo toque na tela vibra de leve, inclusive no começo do arrasto. */
+  document.addEventListener('pointerdown', () => buzz('tap'), { capture: true, passive: true });
   function tone(kind) {
     buzz(kind);
     if (!sound || !audio || audio.state !== 'running') return;
