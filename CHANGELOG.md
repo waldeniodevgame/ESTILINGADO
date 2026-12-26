@@ -84,3 +84,16 @@
 - Funciona em Android; o Safari do iPhone ignora vibração. Nenhuma regra de jogo foi alterada.
 - Testado em Chromium 390×844: página sem erros e vibração disparada numa batida real da partida.
 - Todo toque na tela vibra de leve (35 ms), inclusive no início do arrasto.
+
+
+## 2026-12-26 — Testes de partida completa e correções
+- Adicionados testes automáticos em navegador (`npm test`) para equipe, dano, pausa, vitória, derrota, reinício e progresso salvo, em `TESTgordon/BATALHA_CENTRALIZADA.html`.
+- Corrigida a trava da partida quando o tentáculo do Bobo da Corte Maldito acertava um inimigo.
+- Corrigida a trava da partida ao abrir a ficha da Arqueira da Lua, inclusive ao começar com ela na primeira vaga.
+- Corrigida a trava da partida quando a vez caía no Necromante de Cinzas grudado e ainda não armado: a vez passa ao próximo e a contagem continua.
+- Corrigida a tela de seleção no computador: as cartas cobriam a equipe rival e as opções de modo e dificuldade.
+- Corrigida a equipe trocada em silêncio depois de uma lição do tutorial.
+- Corrigido o toque no monstro da vez quando há um aliado por cima dele.
+- Título da página trocado para ESTILINGADO.
+- README aponta para a versão publicada; as builds Ímã e Arrasto estão corrompidas e foram mantidas sem alteração.
+- Pendente: teste em Android real (R05).

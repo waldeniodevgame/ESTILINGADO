@@ -6,6 +6,10 @@
     "serve:gordon": "node tools/gordon-server.mjs",
     "build:pages": "node tools/build-pages.mjs",
     "serve:portal": "node tools/portal-server.mjs",
-    "test:portal": "node tools/test-portal.mjs"
+    "test:portal": "node tools/test-portal.mjs",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
   }
 }
