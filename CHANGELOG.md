@@ -84,3 +84,9 @@
 - Funciona em Android; o Safari do iPhone ignora vibração. Nenhuma regra de jogo foi alterada.
 - Testado em Chromium 390×844: página sem erros e vibração disparada numa batida real da partida.
 - Todo toque na tela vibra de leve (35 ms), inclusive no início do arrasto.
+
+## 2026-12-26 — Câmera da batalha
+- `TESTgordon/BATALHA_CENTRALIZADA.html`: o zoom não mostra mais a área vazia fora da arena quando a jogada passa perto das bordas.
+- O ponteiro (mouse ou toque) acerta o ponto desenhado na tela mesmo com zoom e tremor. A força do lançamento continua medida pelo arrasto na tela.
+- Sair da batalha ou da Arena de Teste limpa tremor, zoom e câmera lenta; o zoom de inspeção volta para 1.
+- Regras e física não foram alteradas. Testado em Chromium com mouse e toque simulado; Android real pendente.

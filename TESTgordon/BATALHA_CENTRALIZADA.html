@@ -1806,6 +1806,19 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     const follow=1-Math.exp(-dt*(cameraPunch?19:7));
     d.x+=(tx-d.x)*follow;d.y+=(ty-d.y)*follow;d.zoom+=(tz-d.zoom)*follow;
   }
+  /* Única fonte da transformação da câmera: o desenho e o ponteiro usam os mesmos valores. */
+  function cameraView(){
+    if(reducedMotion)return {zoom:1,focusX:C.width/2,focusY:C.height/2,shakeX:0,shakeY:0};
+    const zoom=Math.max(1,cameraDirector.zoom),halfW=C.width/2/zoom,halfH=C.height/2/zoom;
+    return {zoom,
+      /* O foco para antes da borda, para o zoom nunca mostrar a área vazia fora da arena. */
+      focusX:E.clamp(cameraDirector.x,halfW,C.width-halfW),focusY:E.clamp(cameraDirector.y,halfH,C.height-halfH),
+      shakeX:shake>0?Math.sin(visualTime*67)*shake:0,shakeY:shake>0?Math.cos(visualTime*79)*shake:0};
+  }
+  function resetCamera(){
+    impactHold=0;impactSlowRemaining=0;impactCooldown=0;cameraPunch=null;shake=0;
+    cameraDirector={x:C.width/2,y:C.height/2,zoom:1};
+  }
   function consumeEvents() {
     const entries=game.events.slice(seenEvents);seenEvents=game.events.length;
     const shotActorByTurn=new Map(entries.filter(item=>item.type==='shot-end').map(item=>[item.turn,item.actor]));
@@ -1995,7 +2008,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     game=E.createGame({mode,difficulty,seed,teams:[selected,enemySelected],specialization:$("specialization").value});
     if(firstTutorialOnly)placeTutorialUnits(game,tutorialStage);
     scene="game";paused=false;drag=null;preview=null;effects=[];logs=[];comboBanner=null;seenEvents=0;accumulator=0;aiToken=0;aiDelay=0;aiAim=null;
-    impactHold=0;impactSlowRemaining=0;impactCooldown=0;cameraPunch=null;cameraDirector={x:C.width/2,y:C.height/2,zoom:1};combatTextSerial=0;combatTextReset=0;
+    resetCamera();combatTextSerial=0;combatTextReset=0;
     $("welcomeOverlay").hidden=true;$("pauseOverlay").hidden=true;$("resultOverlay").hidden=true;
     unlockAudio();buildRosters();consumeEvents();canvas.focus({preventScroll:true});
     if(firstTutorialOnly)showFocusedTutorialDialog("intro");
@@ -2050,7 +2063,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     const factory=E.createGame({mode:'local',teams:[Array(4).fill(type),Array(4).fill(type)]});
     return E.clone(factory.units.find(u=>u.team===team));
   }
-  function testResetVisuals(){cancelAim(false);effects=[];logs=[];comboBanner=null;accumulator=0;aiToken=0;aiDelay=0;aiAim=null;anchorTargeting=false;anchorAim=null;impactHold=0;impactSlowRemaining=0;impactCooldown=0;cameraPunch=null;cameraDirector={x:C.width/2,y:C.height/2,zoom:1};combatTextSerial=0;combatTextReset=0;shake=0;paused=false;}
+  function testResetVisuals(){cancelAim(false);effects=[];logs=[];comboBanner=null;accumulator=0;aiToken=0;aiDelay=0;aiAim=null;anchorTargeting=false;anchorAim=null;resetCamera();combatTextSerial=0;combatTextReset=0;paused=false;}
   function testDiscardReplay(){testRecording=null;testPlayback=null;testLastShot=null;testTelemetryRowsKey='';}
   function resetTestArenaState(){
     if(!testArenaActive)return;
@@ -2066,7 +2079,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   }
   function openTestArena(){
     if(testArenaActive)return;
-    testReturnState={game,scene,paused,selectedInspectorId,seenEvents,effects,logs,comboBanner,visualTime,shake,impactHold,impactSlowRemaining,cameraPunch,guidedPractice,firstTutorialOnly,tutorialStage};
+    testReturnState={game,scene,paused,selectedInspectorId,seenEvents,effects,logs,comboBanner,visualTime,guidedPractice,firstTutorialOnly,tutorialStage};
     testArenaActive=true;testSetup=null;testSelectedId=null;testUnitSerial=0;testSpeed=1;scene='game';paused=false;guidedPractice=false;firstTutorialOnly=false;tutorialStage='none';
     for(const id of ['modeSelectOverlay','openingOverlay','welcomeOverlay','pauseOverlay','resultOverlay','tutorialDialog'])$(id).hidden=true;
     document.body.classList.add('test-arena-active');$('testArenaOverlay').hidden=false;
@@ -2234,18 +2247,19 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   }
   function disposeTestArena(){
     testResetVisuals();testDiscardReplay();testResizeObserver?.disconnect();testResizeObserver=null;testArenaActive=false;testSetup=null;testSelectedId=null;testReturnState=null;
+    $('inspectZoom').value='1';$('arenaFrame').style.removeProperty('--inspect-zoom');
     $('testArenaOverlay').hidden=true;document.body.classList.remove('test-arena-active');
   }
   function backToSelectionFromTest(){
     if(!testArenaActive)return;const previous=testReturnState;disposeTestArena();
-    if(previous)({game,scene,paused,selectedInspectorId,seenEvents,effects,logs,comboBanner,visualTime,shake,impactHold,impactSlowRemaining,cameraPunch,guidedPractice,firstTutorialOnly,tutorialStage}=previous);
+    if(previous)({game,scene,paused,selectedInspectorId,seenEvents,effects,logs,comboBanner,visualTime,guidedPractice,firstTutorialOnly,tutorialStage}=previous);
     scene='menu';paused=false;$('modeSelectOverlay').hidden=true;$('openingOverlay').hidden=true;$('welcomeOverlay').hidden=false;$('pauseOverlay').hidden=true;$('resultOverlay').hidden=true;
     refreshPicker();buildRosters();updateHUD();$('testArenaOpenBtn').focus({preventScroll:true});
   }
   function showMenu() {
     if(testArenaActive)disposeTestArena();
     anchorTargeting=false;anchorAim=null;
-    guidedPractice=false;firstTutorialOnly=false;tutorialStage='marcelo';impactHold=0;impactSlowRemaining=0;impactCooldown=0;cameraPunch=null;cameraDirector={x:C.width/2,y:C.height/2,zoom:1};combatTextSerial=0;combatTextReset=0;$('tutorialDialog').hidden=true;tutorialDialogPhase=null;scene='menu';paused=false;cancelAim(false);aiAim=null;effects=[];game=E.createGame({mode:$('modeSelect').value,difficulty:$('difficultySelect').value});seenEvents=game.events.length;
+    guidedPractice=false;firstTutorialOnly=false;tutorialStage='marcelo';resetCamera();combatTextSerial=0;combatTextReset=0;$('tutorialDialog').hidden=true;tutorialDialogPhase=null;scene='menu';paused=false;cancelAim(false);aiAim=null;effects=[];game=E.createGame({mode:$('modeSelect').value,difficulty:$('difficultySelect').value});seenEvents=game.events.length;
     $('modeSelectOverlay').hidden=false;$('openingOverlay').hidden=true;$('welcomeOverlay').hidden=true;$('resultOverlay').hidden=true;$('pauseOverlay').hidden=true;
     $('statusBox').classList.remove('enemy-turn');$('statusMark').textContent='↗';
     $('statusTitle').textContent='Uma trajetória pode mudar tudo.';$('statusSub').textContent='Entre na arena para começar seu primeiro duelo.';
@@ -2313,7 +2327,9 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   const LAUNCH_SAFE_MARGIN=8,LAUNCH_GRAB_RADIUS=28;
   function pointerPoint(event){
     const r=canvas.getBoundingClientRect(),valid=Number.isFinite(event.clientX)&&Number.isFinite(event.clientY)&&r.width>0&&r.height>0;
-    return {x:valid?(event.clientX-r.left)*C.width/r.width:NaN,y:valid?(event.clientY-r.top)*C.height/r.height:NaN,valid,
+    const screenX=valid?(event.clientX-r.left)*C.width/r.width:NaN,screenY=valid?(event.clientY-r.top)*C.height/r.height:NaN,view=cameraView();
+    /* x/y: ponto da arena sob o ponteiro. screenX/screenY: ponto no quadro, sem câmera. */
+    return {x:(screenX-view.shakeX-C.width/2)/view.zoom+view.focusX,y:(screenY-view.shakeY-C.height/2)/view.zoom+view.focusY,screenX,screenY,valid,
       inside:valid&&event.clientX>=r.left&&event.clientX<=r.right&&event.clientY>=r.top&&event.clientY<=r.bottom};
   }
   function launchCaptureArea(a){
@@ -2332,7 +2348,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       return true;
     }
     // O ponteiro pode sair do canvas: a força continua pela direção externa e é limitada ao raio máximo.
-    const dx=drag.startX-p.x,dy=drag.startY-p.y,len=Math.hypot(dx,dy),scale=len>C.maxDrag?C.maxDrag/len:1;
+    // A força mede o arrasto no quadro: a câmera se acomodando não altera a mira de um dedo parado.
+    const dx=drag.startX-p.screenX,dy=drag.startY-p.screenY,len=Math.hypot(dx,dy),scale=len>C.maxDrag?C.maxDrag/len:1;
     drag.dx=dx*scale;drag.dy=dy*scale;drag.lastPointer={x:p.x,y:p.y};
     preview=E.preview(game,drag.dx,drag.dy);updateHUD();
     return true;
@@ -2364,7 +2381,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     if(a.type===12){toast('Use Morteiro para escolher o núcleo do vórtice.');return;}
     const capture=launchCaptureArea(a);
     if(Math.hypot(p.x-a.x,p.y-a.y)>capture.radius&&Math.hypot(p.x-capture.x,p.y-capture.y)>capture.radius){toast(`Segure ${T[a.type].name}, o monstro destacado.`);return;}
-    drag={pointerId:event.pointerId,originX:a.x,originY:a.y,startX:p.x,startY:p.y,dx:0,dy:0,portal:a.type===8,capture,lastValid:{x:p.x,y:p.y},lastPointer:{x:p.x,y:p.y},lastClient:{x:event.clientX,y:event.clientY}};
+    drag={pointerId:event.pointerId,originX:a.x,originY:a.y,startX:p.screenX,startY:p.screenY,dx:0,dy:0,portal:a.type===8,capture,lastValid:{x:p.x,y:p.y},lastPointer:{x:p.x,y:p.y},lastClient:{x:event.clientX,y:event.clientY}};
     try{canvas.setPointerCapture(event.pointerId);}catch(_){cancelLaunchDrag();return;}updateHUD();
   },{passive:false});
   /* Captura no documento mantém a mira ao sair do Canvas, inclusive nas bordas da página. */
@@ -2584,11 +2601,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   }
   function render(){
     ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,C.width,C.height);ctx.save();
-    if(shake>0&&!reducedMotion)ctx.translate(Math.sin(visualTime*67)*shake,Math.cos(visualTime*79)*shake);
-    if(!reducedMotion){
-      const {x:focusX,y:focusY,zoom}=cameraDirector;
-      if(zoom>1.002){ctx.translate(C.width/2,C.height/2);ctx.scale(zoom,zoom);ctx.translate(-focusX,-focusY);}
-    }
+    const view=cameraView();
+    ctx.translate(view.shakeX+C.width/2,view.shakeY+C.height/2);ctx.scale(view.zoom,view.zoom);ctx.translate(-view.focusX,-view.focusY);
     drawField(ctx,visualTime);drawTestBarriers(ctx);drawFurnaceLavas(ctx,visualTime);drawAnchorVortices(ctx,visualTime);
     drawTutorialGuide(ctx);
     for(const l of game.leaders)drawLeader(ctx,l,visualTime);
