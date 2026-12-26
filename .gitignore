@@ -28,3 +28,8 @@ MemoryCaptures/
 
 # GitHub Pages staging output
 /_site/
+
+# Dependências e saídas dos testes
+node_modules/
+test-results/
+playwright-report/
