@@ -93,6 +93,7 @@
 - Corrigida a trava da partida quando a vez caía no Necromante de Cinzas grudado e ainda não armado: a vez passa ao próximo e a contagem continua.
 - Corrigida a tela de seleção no computador: as cartas cobriam a equipe rival e as opções de modo e dificuldade.
 - Corrigida a equipe trocada em silêncio depois de uma lição do tutorial.
+- Corrigido o toque no monstro da vez quando há um aliado por cima dele.
 - Título da página trocado para ESTILINGADO.
 - README aponta para a versão publicada; as builds Ímã e Arrasto estão corrompidas e foram mantidas sem alteração.
 - Pendente: teste em Android real (R05).

@@ -2362,7 +2362,9 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       if(testTool==='move'){if(tappedTest)selectTestArenaUnit(tappedTest);else testMoveSelected(p.x,p.y);return;}
       if(tappedTest)selectTestArenaUnit(tappedTest);else return;
     }
-    const tapped=[...game.units].reverse().find(u=>u.alive&&Math.hypot(p.x-u.x,p.y-u.y)<=Math.max(C.radius+8,24/scale));
+    /* Com criaturas sobrepostas, o toque vale para a da vez. */
+    const touched=game.units.filter(u=>u.alive&&Math.hypot(p.x-u.x,p.y-u.y)<=Math.max(C.radius+8,24/scale)).reverse();
+    const tapped=touched.find(u=>u.id===game.activeId)||touched[0];
     if(tapped){selectInspector(tapped.id);if(!humanTurn()||tapped.id!==E.active(game)?.id)return;}
     if(!humanTurn())return;event.preventDefault();const a=E.active(game);if(!a)return;
     if(a.type===12){toast('Use Morteiro para escolher o núcleo do vórtice.');return;}
