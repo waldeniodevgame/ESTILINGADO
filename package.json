@@ -6,6 +6,8 @@
     "serve:gordon": "node tools/gordon-server.mjs",
     "build:pages": "node tools/build-pages.mjs",
     "serve:portal": "node tools/portal-server.mjs",
-    "test:portal": "node tools/test-portal.mjs"
+    "test:portal": "node tools/test-portal.mjs",
+    "test:fisica": "node --test tools/test-fisica.mjs",
+    "medir:fisica": "node tools/medir-fisica.mjs"
   }
 }
