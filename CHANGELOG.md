@@ -84,3 +84,11 @@
 - Funciona em Android; o Safari do iPhone ignora vibração. Nenhuma regra de jogo foi alterada.
 - Testado em Chromium 390×844: página sem erros e vibração disparada numa batida real da partida.
 - Todo toque na tela vibra de leve (35 ms), inclusive no início do arrasto.
+
+## 2026-12-26 — Física de impacto e Ressalto
+- `TESTgordon/BATALHA_CENTRALIZADA.html`: o empurrão passa a depender da velocidade, da massa e do ângulo da batida; unidades empurradas chocam entre si, sem dano extra.
+- Lançador para no primeiro adversário, com exceções listadas em `docs/FISICA_E_RESSALTO.md`.
+- Raspar na parede conserva mais velocidade e o fim do lançamento é mais curto.
+- Energia corrigida para a regra fechada: começa em 5, limite 10, +2 por turno próprio.
+- Novo poder de Capitão: Ressalto, com valores propostos para playtest.
+- Adicionados `npm run test:fisica` e `npm run medir:fisica`. Base `TESTE26gordon.html` preservada.

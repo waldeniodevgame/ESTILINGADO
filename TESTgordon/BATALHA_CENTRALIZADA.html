@@ -238,7 +238,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       <section class="panel skills-panel"><div class="panel-heading"><h2>Habilidades do capitão</h2><span>ANTES DO TIRO</span></div><div class="skill-buttons">
         <button class="skill-btn" id="healBtn" disabled><span class="symbol">✚</span><span><strong>Cura</strong><small>+20 PV ao aliado mais ferido</small></span><span class="cost">2 ◇</span></button>
         <button class="skill-btn" id="focusBtn" disabled><span class="symbol">◎</span><span><strong>Sobrecarga</strong><small>+8 no primeiro impacto</small></span><span class="cost">2 ◇</span></button>
-      <button class="skill-btn" id="specialBtn">Especial da unidade</button><button class="skill-btn" data-extra="charge">Carga · melhorar especial</button><button class="skill-btn" data-extra="vector">Vetor · 2</button><button class="skill-btn" data-extra="circuit">Circuito · 3</button><button class="skill-btn" data-extra="wall">Parede · 3</button><button class="skill-btn" data-extra="max">Protocolo · 5</button></div><p class="panel-note" id="skillsNote">+2 energia por turno; máximo 6. Uma habilidade do comandante por turno.</p></section>
+      <button class="skill-btn" id="specialBtn">Especial da unidade</button><button class="skill-btn" data-extra="charge">Carga · melhorar especial</button><button class="skill-btn" data-extra="vector">Vetor · 2</button><button class="skill-btn" data-extra="circuit">Circuito · 3</button><button class="skill-btn" data-extra="wall">Parede · 3</button><button class="skill-btn" id="ressaltoBtn" data-extra="ressalto" aria-pressed="false">Ressalto · 3</button><button class="skill-btn" data-extra="max">Protocolo · 5</button></div><p class="panel-note" id="skillsNote">+2 energia por turno; máximo 10. Uma habilidade do comandante por turno.</p></section>
     </aside>
     <section class="arena-column" aria-label="Arena de combate">
       <div class="arena-top"><span id="roundLabel">ARENA 01 / REATOR DE COMBOS</span><strong id="turnLabel">PREPARE-SE</strong></div>
@@ -255,7 +255,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   <div class="lesson-controls"><button id="lessonPrev" class="quiet-btn" type="button">← Anterior</button><button id="lessonNext" class="quiet-btn" type="button">Próxima lição →</button></div>
   <button id="lessonPractice" class="primary-btn" type="button">CONTINUAR TREINO GUIADO →</button><button id="lessonReplay" class="quiet-btn" type="button">RECOMEÇAR TREINO DO INÍCIO ↺</button>
   <small class="lesson-footnote">O treino usa o mesmo campo, mira, colisões e combos da partida.</small>
-  <details class="physics-roster"><summary>FICHAS DE FUNÇÃO E FÍSICA · 16 MONSTROS</summary><div class="physics-roster-wrap"><table><thead><tr><th>Monstro</th><th>Função no tabuleiro</th><th>Peso</th><th>Área de colisão</th><th>Velocidade máx.</th><th>Impulso no alvo</th><th>Dano base</th><th>Contato</th></tr></thead><tbody id="physicsRosterBody"></tbody></table></div><small class="physics-roster-note">Massa individual ainda será medida. 19 px e 1350 px/s são bases atuais do protótipo; Minotauro de Ferro é o primeiro perfil em teste.</small></details>
+  <details class="physics-roster"><summary>FICHAS DE FUNÇÃO E FÍSICA · 16 MONSTROS</summary><div class="physics-roster-wrap"><table><thead><tr><th>Monstro</th><th>Função no tabuleiro</th><th>Peso</th><th>Área de colisão</th><th>Velocidade máx.</th><th>Impulso no alvo</th><th>Dano base</th><th>Contato</th></tr></thead><tbody id="physicsRosterBody"></tbody></table></div><small class="physics-roster-note">Massa por classe de peso (proposta): Leve 0,8 · Médio 1 · Pesado 1,45. O empurrão cresce com a velocidade da batida. 19 px e 1350 px/s são bases atuais do protótipo; Minotauro de Ferro é o primeiro perfil em teste.</small></details>
 </section><footer class="selection-footer"><div class="selection-settings"><label>Modo<select id="modeSelect"><option value="ai">Contra a IA</option><option value="local">2 jogadores locais</option></select></label><label>Dificuldade<select id="difficultySelect"><option value="tactical">Tático</option><option value="relaxed">Explorador</option></select></label><label>Comandante<select id="specialization"><option value="strategist">Estrategista · Parede +4</option><option value="engineer">Engenheiro · Escudo +5</option><option value="conductor">Condutor · Energia nos combos</option></select></label></div><button class="primary-btn" id="startBtn">INICIAR BATALHA →</button><button id="testArenaOpenBtn" class="test-arena-link" type="button">Arena de Teste</button></footer><small class="under-start">Arraste para trás e solte na arena · Mouse ou toque</small></div></div>
         <div class="arena-overlay" id="pauseOverlay" hidden><div class="welcome-card"><div class="eyebrow">Um instante para pensar</div><h2>Partida pausada.</h2><p>A arena espera por você.</p><div class="overlay-buttons"><button class="primary-btn" id="resumeBtn">Continuar partida →</button><button class="quiet-btn" id="pauseHelpBtn">Ver instruções</button><button class="quiet-btn" id="pauseRestartBtn">Nova partida</button></div></div></div>
         <div class="arena-overlay" id="resultOverlay" hidden><div class="welcome-card"><div class="orbit-emblem" aria-hidden="true"><div class="orb"></div></div><div class="eyebrow" id="resultEyebrow">DUelo encerrado</div><h2 id="resultTitle">Vitória!</h2><p id="resultText"></p><div class="result-score"><div><strong id="resultTurns">0</strong>turnos</div><div><strong id="resultCombo">0</strong>melhor combo</div></div><div class="overlay-buttons"><button class="primary-btn" id="againBtn">Jogar novamente →</button><button class="quiet-btn" id="menuBtn">Escolher modo</button></div></div></div>
@@ -290,7 +290,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
             <button id="testArenaRemoveBtn" type="button">Remover selecionado</button>
             <button id="testArenaClearBtn" type="button">Limpar arena</button>
             <button id="testArenaSkillBtn" type="button">Usar especial</button>
-            <select id="testArenaCaptainSelect" aria-label="Habilidade do capitão"><option value="heal">Cura</option><option value="focus">Foco</option><option value="charge">Carga</option><option value="vector">Vetor</option><option value="circuit">Circuito</option><option value="wall">Parede</option><option value="max">Máximo</option></select>
+            <select id="testArenaCaptainSelect" aria-label="Habilidade do capitão"><option value="heal">Cura</option><option value="focus">Foco</option><option value="charge">Carga</option><option value="vector">Vetor</option><option value="circuit">Circuito</option><option value="wall">Parede</option><option value="ressalto">Ressalto</option><option value="max">Máximo</option></select>
             <button id="testArenaCaptainBtn" type="button">Usar capitão</button>
           </div>
           <p id="testArenaHint"></p>
@@ -347,7 +347,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   </div>
   <footer class="bottom"><span>ELO ARENA · Criaturas e arte originais · HTML5 offline</span><span>Regras e valores provisórios para teste</span></footer>
 </main>
-<dialog id="helpDialog"><div class="dialog-top"><h2>Como jogar</h2><button id="closeHelp" class="close-btn">×</button></div><p>Arena ampliada, deslizamento gradual e impulso nos inimigos. Escolha quatro robôs sem custo. Arraste a unidade destacada para trás e solte. Toque aliados para ativar assistências; empurre inimigos contra os trechos vermelhos das paredes.</p><p>Comandante: uma habilidade por turno, conforme energia. Energia inicial 3, +2 por turno próprio, máximo 6. Especial da unidade: opcional antes do tiro; recarga de três turnos próprios completos.</p><p>Combos aumentam o dano em 10% por evento até 40%. Limite por tiro: 70 por unidade, 45 no comandante. Morte de unidade: −20 no comandante. Vitória: eliminar o esquadrão ou o comandante.</p><p>As duplas Ogro Bombardeiro/Duende Sabotador, Mago Carmesim/Mímico Faminto, Druida Espinheiro/Minotauro de Ferro, Ladrão Fantasma/Goblin Estilingue e Arqueiro Esqueleto/Olho Tirano dão +10% no impacto, total máximo +15%.</p><div id="helpMonsters" class="help-grid"></div><p>Níveis são salvos neste navegador; atributos permanecem equalizados. As melhorias por nível serão calibradas após este teste.</p></dialog>
+<dialog id="helpDialog"><div class="dialog-top"><h2>Como jogar</h2><button id="closeHelp" class="close-btn">×</button></div><p>Arena ampliada, deslizamento gradual e impulso nos inimigos. Escolha quatro robôs sem custo. Arraste a unidade destacada para trás e solte. Toque aliados para ativar assistências; empurre inimigos contra os trechos vermelhos das paredes.</p><p>Comandante: uma habilidade por turno, conforme energia. Energia inicial 5, +2 por turno próprio, máximo 10. Ressalto (3): neste lançamento, até 2 ricochetes em parede ou obstáculo aceleram a unidade e somam dano ao primeiro adversário atingido. Especial da unidade: opcional antes do tiro; recarga de três turnos próprios completos.</p><p>Combos aumentam o dano em 10% por evento até 40%. Limite por tiro: 70 por unidade, 45 no comandante. Morte de unidade: −20 no comandante. Vitória: eliminar o esquadrão ou o comandante.</p><p>As duplas Ogro Bombardeiro/Duende Sabotador, Mago Carmesim/Mímico Faminto, Druida Espinheiro/Minotauro de Ferro, Ladrão Fantasma/Goblin Estilingue e Arqueiro Esqueleto/Olho Tirano dão +10% no impacto, total máximo +15%.</p><div id="helpMonsters" class="help-grid"></div><p>Níveis são salvos neste navegador; atributos permanecem equalizados. As melhorias por nível serão calibradas após este teste.</p></dialog>
 <dialog id="monsterDialog" class="monster-dialog"><div class="dialog-top"><h2 id="monsterTitle">Ogro Bombardeiro</h2><button class="close-btn" id="closeMonster" aria-label="Fechar criatura">×</button></div><canvas id="monsterLarge" width="240" height="240"></canvas><div class="eyebrow" id="monsterSkill">Explosão</div><p id="monsterDescription"></p><div class="monster-facts"><span>Vida <b id="monsterMaxHP">78</b></span><span>Ataque <b id="monsterAttack">22</b></span></div><p class="help-footer">O monstro da vez é escolhido pelo rodízio.</p></dialog>
 <dialog id="restartDialog"><div class="dialog-top"><h2>Começar outro duelo?</h2><button class="close-btn" id="closeRestart" aria-label="Voltar à partida">×</button></div><p style="color:var(--muted);font-size:12px;margin:0 0 22px">A partida atual será encerrada. Você poderá escolher o modo novamente.</p><div class="overlay-buttons"><button class="primary-btn" id="confirmRestart">Escolher nova partida →</button><button class="quiet-btn" id="keepPlaying">Continuar este duelo</button></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -357,8 +357,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
 (() => {
   'use strict';
   const ANCHOR = Object.freeze({"radiusInCreatureRadii":6,"durationSeconds":3,"damagePerTick":7,"damageIntervalSeconds":0.5,"pullSpeed":60,"coreStopDistance":2,"cooldownOwnTurns":1});
-  const F = {"reactorExtraHP":100,"reactorCountdownTurns":3,"reactorBombDamage":300,"reactorBlastRadius":110,"rebirthOtherTurns":3,"captainInset":0.12,"initialEnergy":3,"reactorTurns":3,"damageGrowthSteps":4,"hammerMonsterCap":90,"captainHeal":20,"captainCosts":{"vector":2,"circuit":3,"wall":3,"max":5},"pushScale":0.85,"specialBoost":1.25,"formationCap":0.15,"formationPairs":[[0,6],[1,11],[2,3],[4,5],[7,8]],"focusDamage":8,"frostDamage":[0,15,20,30],"frostSlow":[0,15,15,20],"lightningCount":[0,2,3,5],"lightningDamage":[0,15,20,30],"turbineMultiplier":[1,1.15,1.3,1.5],"turbinePercent":[0,15,30,50],"drillForcePercent":[0,20,0,0],"drillDamagePercent":[0,0,25,30],"drillDamageMultiplier":[1,1,1.25,1.3],"drillForceMultiplier":[1,1.2,1,1],"portalRadius":5,"portalDamage":50,"anchorSlow":0.5,"turnEnergy":2,"damageGrowthPerEvent":0.1,"monsterDamageCap":70,"hammerCaptainCap":70,"captainDamageCap":45,"formationPerPair":0.1,"specials":{"furnaceRadius":92,"impactDamage":12,"chainDamage":10,"turbineMultiplier":1.15,"bounceDamageCap":12,"magnetRadius":160,"magnetImpulse":60,"repairHeal":15,"pulseComboHeal":[0,10,20,45],"pulseComboShield":[0,8,16,50],"shieldBreak":15,"echoFallback":10,"orbitImpulse":220,"phaseDistance":65,"bounceDamage":4,"echoMultiplier":0.5},"furnace":{"contactDamage":10,"lavaRadius":88,"lavaDamage":15,"lavaDurationOwnTurns":1,"explosionDurationSeconds":0.42,"allyComboBonusPercent":[0,15,30,50]},"glacial":{"statusDurationSeconds":2.5,"currentVelocityFactor":0.35,"incomingDisplacementFactor":0.7}};
-  const C = Object.freeze({...{"width":960,"height":600,"left":24,"right":936,"top":24,"bottom":576,"horizontalScale":(912/632),"radius":19}, ...{"minDrag":10,"maxDrag":160,"maxSpeed":1350,"deceleration":225,"damping":0.986,"wallBounce":0.88,"enemyBounce":0.88,"stopSpeed":5.1,"dt":(1/120),"maxSeconds":10,"maxBounces":40}, ...{"leaderRadius":23,"guardRadius":73,"leaderHP":300,"lossPerDeath":20,"guardDamage":16,"maxEnergy":6,"healCost":2,"focusCost":2,"healAmount":22}});
+  const F = {"reactorExtraHP":100,"reactorCountdownTurns":3,"reactorBombDamage":300,"reactorBlastRadius":110,"rebirthOtherTurns":3,"captainInset":0.12,"initialEnergy":5,"reactorTurns":3,"damageGrowthSteps":4,"hammerMonsterCap":90,"captainHeal":20,"captainCosts":{"vector":2,"circuit":3,"wall":3,"max":5},"pushScale":0.85,"specialBoost":1.25,"formationCap":0.15,"formationPairs":[[0,6],[1,11],[2,3],[4,5],[7,8]],"focusDamage":8,"frostDamage":[0,15,20,30],"frostSlow":[0,15,15,20],"lightningCount":[0,2,3,5],"lightningDamage":[0,15,20,30],"turbineMultiplier":[1,1.15,1.3,1.5],"turbinePercent":[0,15,30,50],"drillForcePercent":[0,20,0,0],"drillDamagePercent":[0,0,25,30],"drillDamageMultiplier":[1,1,1.25,1.3],"drillForceMultiplier":[1,1.2,1,1],"portalRadius":5,"portalDamage":50,"anchorSlow":0.5,"turnEnergy":2,"damageGrowthPerEvent":0.1,"monsterDamageCap":70,"hammerCaptainCap":70,"captainDamageCap":45,"formationPerPair":0.1,"specials":{"furnaceRadius":92,"impactDamage":12,"chainDamage":10,"turbineMultiplier":1.15,"bounceDamageCap":12,"magnetRadius":160,"magnetImpulse":60,"repairHeal":15,"pulseComboHeal":[0,10,20,45],"pulseComboShield":[0,8,16,50],"shieldBreak":15,"echoFallback":10,"orbitImpulse":220,"phaseDistance":65,"bounceDamage":4,"echoMultiplier":0.5},"furnace":{"contactDamage":10,"lavaRadius":88,"lavaDamage":15,"lavaDurationOwnTurns":1,"explosionDurationSeconds":0.42,"allyComboBonusPercent":[0,15,30,50]},"glacial":{"statusDurationSeconds":2.5,"currentVelocityFactor":0.35,"incomingDisplacementFactor":0.7}};
+  const C = Object.freeze({...{"width":960,"height":600,"left":24,"right":936,"top":24,"bottom":576,"horizontalScale":(912/632),"radius":19}, ...{"minDrag":10,"maxDrag":160,"maxSpeed":1350,"deceleration":225,"damping":0.986,"wallBounce":0.88,"enemyBounce":0.88,"stopSpeed":5.1,"dt":(1/120),"maxSeconds":10,"maxBounces":40}, ...{"leaderRadius":23,"guardRadius":73,"leaderHP":300,"lossPerDeath":20,"guardDamage":16,"maxEnergy":10,"healCost":2,"focusCost":2,"healAmount":22}});
   const TYPES = Object.freeze([{"key":"0","name":"Ogro Bombardeiro","attack":24,"hp":110,"color":"#ff925e","skill":"Explosão por contato","short":"Até 50 · raio de 5 criaturas","desc":"Ao tocar um inimigo, explode no centro do alvo. Causa até 50 de dano no centro, com redução linear até zero no limite de 5 raios de criatura. Atinge criaturas inimigas dentro da área."},{"key":"1","name":"Mago Carmesim","attack":18,"hp":110,"color":"#ffe168","skill":"Descarga","short":"Raio de 10","desc":"Descarga: Raio de 10. Especial com recarga de três turnos próprios."},{"key":"2","name":"Druida Espinheiro","attack":16,"hp":120,"color":"#72dfff","skill":"Congelamento progressivo","short":"Gelo +15/20/30 · força −15/20%","desc":"Congelamento progressivo: ao cruzar 1, 2 ou 3 aliados, cada inimigo atingido recebe +15, +20 ou +30 de dano de gelo e perde 15%, 15% ou 20% da força no próximo lançamento. Especial do capitão: marca o alvo e aumenta o empurrão em 25%."},{"key":"3","name":"Minotauro de Ferro","attack":28,"hp":150,"color":"#dbaa79","skill":"Impacto pesado","short":"Colisão + martelada","desc":"Impacto pesado: colisão forte e martelada atrasada; o rival permanece imóvel. Especial com recarga de três turnos próprios."},{"key":"4","name":"Ladrão Fantasma","attack":17,"hp":110,"color":"#95f3c6","skill":"Aceleração","short":"Velocidade +15%","desc":"Aceleração: Velocidade +15%. Especial com recarga de três turnos próprios."},{"key":"5","name":"Goblin Estilingue","attack":20,"hp":120,"color":"#aa9dff","skill":"Carga cinética","short":"Aliados: 1,5× / 2× / 3×","desc":"Carga cinética: cada aliado atravessado aumenta a velocidade, o impacto e o bump: 1 aliado = 1,5×, 2 = 2×, 3 = 3× do lançamento inicial. Especial com recarga de três turnos próprios."},{"key":"6","name":"Duende Sabotador","attack":15,"hp":130,"color":"#ee87b9","skill":"Atração","short":"Agrupa inimigos","desc":"Atração: Agrupa inimigos. Especial com recarga de três turnos próprios."},{"key":"7","name":"Arqueiro Esqueleto","attack":23,"hp":115,"color":"#f0bc56","skill":"Perfuração","short":"Atravessa primeiro inimigo","desc":"Perfuração: Atravessa primeiro inimigo. Especial com recarga de três turnos próprios."},{"key":"8","name":"Olho Tirano","attack":19,"hp":110,"color":"#d5b5ff","skill":"Feixe","short":"Atinge alvo atrás","desc":"Feixe: Atinge alvo atrás. Especial com recarga de três turnos próprios."},{"key":"9","name":"Golem de Túmulo","attack":12,"hp":120,"color":"#70e7a1","skill":"Reparo","short":"Aliados: cura 10/20/45 · escudo 8/16/50","desc":"Reparo: ao atravessar 1, 2 ou 3 aliados, Golem de Túmulo cura cada aliado atravessado em 10, 20 ou 45 PV e concede 8, 16 ou 50 de escudo. Especial: cura 15 PV do aliado mais ferido."},{"key":"10","name":"Tartaruga de Guerra","attack":21,"hp":150,"color":"#b7c6da","skill":"Quebra-escudo","short":"Remove 15 de escudo","desc":"Quebra-escudo: Remove 15 de escudo. Especial com recarga de três turnos próprios."},{"key":"11","name":"Mímico Faminto","attack":16,"hp":100,"color":"#ed9fdf","skill":"Eco Fantasma","short":"Cópia atrasada da trajetória","desc":"Eco Fantasma: Mímico Faminto atravessa todos os monstros. Cada aliado dá impulso e +10 de dano de combo, até 3 aliados. Cada inimigo atravessado recebe dano uma vez sem bloquear a rota. A primeira parede grava a rota para a cópia fantasma atrasada."},{"key":"12","name":"Bruxa do Caldeirão","attack":18,"hp":145,"color":"#7095aa","skill":"Morteiro · vórtice","short":"Núcleo de sucção","desc":"Escolha um ponto da arena para criar o vórtice. Bruxa do Caldeirão permanece no lugar; aliados são puxados sem dano e inimigos arrastados recebem dano periódico."},{"key":"13","name":"Necromante de Cinzas","attack":20,"hp":120,"color":"#c4f46c","skill":"Bomba-relógio","short":"Conta 3 turnos · explosão 300","desc":"Fica preso ao primeiro alvo. O contador avisa a carga; armado perto do Capitão inimigo, explode com 300 de dano. Se o Capitão sobreviver, o Necromante de Cinzas retorna na próxima rodada própria."},{"key":"14","name":"Arqueira da Lua","attack":19,"hp":115,"color":"#b099ff","skill":"Órbita de Choque","short":"Escudo 15/20/30 · dano 19/24/30","desc":"Atravessa aliados e monta até três cargas orbitais: recebe escudo 15, 20 ou 30. Ao atingir um inimigo, causa 19, 24 ou 30 de dano e o lança lateralmente. Especial amplifica o próximo desvio orbital."},{"key":"15","name":"Bobo da Corte Maldito","attack":20,"hp":105,"color":"#ee7bc7","skill":"Passagem tentacular","short":"Tentáculos 20/30/40 · aliados +10/20/30%","desc":"Atravessa aliados e inimigos. Cada aliado único aumenta o dano tentacular em 10%, 20% ou 30%. Cada inimigo único atravessado recebe 20, 30 ou 40 de dano e fica marcado por tentáculos durante o lançamento."}]);
   const PHYSICS_PROFILES = Object.freeze([{"role":"Explosão radial por contato","weightClass":"Leve","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":0.8,"maxSpeed":(C.maxSpeed*0.8),"pushImpulse":105,"impactStyle":"blast-on-contact","blastMaxDamage":10,"blastRadius":5,"calibration":"Leve; velocidade máxima 80%; gruda em aliados e ricocheteia em inimigos"},{"role":"Corrente elétrica","weightClass":"Leve (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Congelamento e redução da força","weightClass":"Médio (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Colisão forte + martelada atrasada","weightClass":"Pesado (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":0,"impactStyle":"two-hit-hammer","impactDamageMultiplier":1.7,"hammerDamageMultiplier":0.6,"hammerDelay":0.32,"hammerImpulse":0,"calibration":"Etapa focada: dois impactos, alvo imóvel e pausa de 0,32 s; valores ainda ajustáveis"},{"role":"Mobilidade / aceleração","weightClass":"Leve","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"turbine-impact","calibration":"1 aliado +15%; 2 aliados +30%; 3 aliados +50%; colisão dobra a velocidade"},{"role":"Ricochete / carga cinética","weightClass":"Médio (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Agrupamento / atração","weightClass":"Médio (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Perfuração de linha","weightClass":"Médio (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"piercing-impact","calibration":"1 aliado: +20% de força de impacto; 2 aliados: +25% de dano de colisão; 3 aliados: +30% de dano de colisão"},{"role":"Feixe / alcance","weightClass":"Leve","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"prismatic-portal","calibration":"Teleporte por clique e arrasto; dano radial proporcional à explosão do Ogro Bombardeiro"},{"role":"Suporte / reparo","weightClass":"Leve (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Defesa / quebra-escudo","weightClass":"Pesado (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Bump / reimpulso +50%","weightClass":"Leve (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Ancoragem / contenção","weightClass":"Pesado (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Carga / reação","weightClass":"Médio (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Redirecionamento orbital","weightClass":"Leve (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"},{"role":"Travessia tentacular","weightClass":"Leve (hipótese)","massFactor":null,"collisionRadius":C.radius,"launchMultiplier":1,"maxSpeed":C.maxSpeed,"pushImpulse":180,"impactStyle":"ricochet","calibration":"Pendente de vídeo e medição"}].map(value => Object.freeze(value)));
   const COMBO_PROFILES = Object.freeze([{"key":"furnace","name":"Brasa","summary":"causa 10 de dano e prepara +8 no próximo impacto.","damage":10,"bonus":8},{"key":"voltage","name":"Descarga elétrica","summary":"dispara raios conforme a posição: 2×15, 3×20 ou 5×30.","damage":0},{"key":"glacial","name":"Marca glacial","summary":"causa 8 de dano, marca o rival e aumenta em 25% o próximo empurrão.","damage":8},{"key":"marcelo","name":"Proteção do Minotauro de Ferro","summary":"concede 15 de escudo ao lançador.","damage":0,"shield":15},{"key":"turbine","name":"Aceleração","summary":"1 aliado: +15% de velocidade; 2 aliados: +30%; 3 aliados: +50%. Ao colidir, Ladrão Fantasma dobra a velocidade atual.","damage":0,"multiplier":1.15},{"key":"rebater","name":"Carga cinética","summary":"causa 10 de dano e prepara +6 no próximo impacto.","damage":10,"bonus":6},{"key":"magnet","name":"Atração","summary":"puxa o inimigo mais próximo 55 unidades em direção ao lançador.","damage":0,"impulse":55},{"key":"drill","name":"Perfuração","summary":"1 aliado concede +20% de força de impacto; 2 aliados dão +25% de dano de colisão; 3 aliados dão +30%.","damage":0},{"key":"prism","name":"Portal prismático","summary":"Clique e arraste até o destino; solte para teletransportar e causar dano radial proporcional ao Ogro Bombardeiro.","damage":0},{"key":"repair","name":"Reparo","summary":"ao cruzar Golem de Túmulo: cura 10 PV e concede 8 de escudo ao lançador.","damage":0,"heal":10,"shield":8},{"key":"bulwark","name":"Quebra-escudo","summary":"concede 20 de escudo ao lançador.","damage":0,"shield":20},{"key":"echo","name":"Eco Fantasma","summary":"o efeito acontece no próprio lançamento, após a primeira colisão.","damage":0},{"key":"anchor","name":"Vetor","summary":"aumenta em 25% o próximo empurrão do lançador.","damage":0},{"key":"reactor","name":"Reação cinética","summary":"Fica preso ao alvo e conta três turnos. Armado junto ao Capitão inimigo, explode com 300 de dano.","damage":0},,{"key":"orbit","name":"Desvio orbital","summary":"desloca o inimigo mais próximo 100 unidades em direção ao lançador.","damage":0,"impulse":100},{"key":"phase","name":"Salto de fase","summary":"prepara +6 de dano para o próximo impacto.","damage":0,"bonus":6}].map(value => Object.freeze(value)));
@@ -378,6 +378,19 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   const LULLA_TEST=Object.freeze({settleAfterSeconds:2.6,settleDamping:.92});
   /* Exclusivo da Arena de Teste: obstáculo criado pela Tartaruga de Guerra após o primeiro impacto. */
   const TEST_BARRIER=Object.freeze({baseLength:92,halfThickness:8,bonusDamage:8});
+  /* Física de impacto: todos os números de ajuste ficam aqui. */
+  const IMPACT = Object.freeze({
+    drag:.78, friction:40,                       /* freio proporcional (1/s) e atrito constante (px/s²) */
+    wallNormal:.88, wallTangent:.98,             /* velocidade mantida contra a parede e ao longo dela */
+    transfer:.42, referencePush:180, maxPush:850,/* fração do choque que vira empurrão; perfil neutro; teto */
+    unitBounce:.8, minChainSpeed:12,             /* choque entre unidades empurradas */
+    mass:Object.freeze({Leve:.8,'Médio':1,Pesado:1.45}),
+    keepsMoving:Object.freeze([4,5,11,15])       /* exceções à regra "para no primeiro adversário" */
+  });
+  /* Ressalto: poder de Capitão. Valores propostos para playtest. */
+  const RESSALTO = Object.freeze({cost:3,maxBounces:2,speedGain:1.12,maxLaunchFactor:1.15,damagePerBounce:8,pushPerBounce:.2,minTravel:60,blockedTypes:Object.freeze([8,12])});
+  const massOf = u => IMPACT.mass[(PHYSICS_PROFILES[u.type]?.weightClass||'').split(' ')[0]] ?? 1;
+  const slowed = (speed,dt) => Math.max(0,speed*Math.exp(-IMPACT.drag*dt)-IMPACT.friction*dt);
   const clone = value => JSON.parse(JSON.stringify(value));
   const scaleFieldX = x => C.left + (x - 24) * C.horizontalScale;
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -446,7 +459,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       if(fallback){fallback.rebirthTurns=F.rebirthOtherTurns;advanceRebirths(g,null);chosen=chooseActive();}
       if(!chosen)return;
     }
-    g.activeId=chosen.id;g.boost=false;g.vector=false;g.circuit=false;g.wall=false;g.max=false;
+    g.activeId=chosen.id;g.boost=false;g.vector=false;g.circuit=false;g.wall=false;g.max=false;g.ressalto=false;
     g.phase = 'planning'; g.focus = false; g.usedSkills = []; g.shot = null;
     g.leaders[g.team].energy = Math.min(C.maxEnergy, g.leaders[g.team].energy + (g.turn <= 2 ? F.initialEnergy : F.turnEnergy));
     const furnaceConfig=F.furnace||{};
@@ -544,9 +557,51 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       if (l.energy < C.focusCost || g.focus) return false;
       l.energy -= C.focusCost; g.focus = true;
       event(g, 'skill', { team: g.team, key });
+    } else if (key === 'ressalto') {
+      const u=active(g);
+      if (l.energy < RESSALTO.cost || !u || RESSALTO.blockedTypes.includes(u.type) || u.reactorAttached) return false;
+      l.energy -= RESSALTO.cost; g.ressalto = true;
+      event(g, 'skill', { team: g.team, key });
     } else {const costs=F.captainCosts;if(!costs[key]||l.energy<costs[key])return false;l.energy-=costs[key];g[key]=true;}
     g.usedSkills.push(key);
     return true;
+  }
+  /* Ricochete em parede ou obstáculo com Ressalto armado: devolve a velocidade perdida e guarda uma carga. */
+  function chargeRessalto(g,actor,speedBefore,surface) {
+    const s=g.shot;
+    if(!s.ressalto||s.ressaltoBounces>=RESSALTO.maxBounces)return;
+    /* Encostar na parede ao lado não é tabela: exige percurso mínimo desde a partida ou a última carga. */
+    if(Math.hypot(actor.x-s.ressaltoFrom.x,actor.y-s.ressaltoFrom.y)<RESSALTO.minTravel)return;
+    s.ressaltoFrom={x:actor.x,y:actor.y};s.ressaltoBounces++;s.ressaltoCharges++;
+    const now=Math.hypot(s.vx,s.vy),speed=Math.min(speedBefore*RESSALTO.speedGain,Math.max(speedBefore,s.launchSpeed*RESSALTO.maxLaunchFactor));
+    if(now>1e-6){s.vx*=speed/now;s.vy*=speed/now;}
+    event(g,'ressalto-bounce',{actor:actor.id,surface,x:actor.x,y:actor.y,charges:s.ressaltoCharges,speed});
+  }
+  /* O primeiro adversário atingido consome todas as cargas. */
+  function spendRessalto(g,source,target) {
+    const s=g.shot,charges=s.ressaltoCharges||0;
+    if(!charges)return 0;
+    s.ressaltoCharges=0;
+    event(g,'ressalto-hit',{actor:source.id,target:target.id,x:target.x,y:target.y,charges,damage:charges*RESSALTO.damagePerBounce});
+    return charges;
+  }
+  /* Choque entre unidades já empurradas: troca impulso pela massa e nunca causa dano. */
+  function collidePushed(g,u) {
+    const s=g.shot,shooterMoving=Math.hypot(s.vx,s.vy)>1e-6;
+    for(const b of [...g.units,...g.leaders]) {
+      if(b.id===u.id||b.hp<=0||('alive' in b&&!b.alive)||(b.id===s.actorId&&shooterMoving))continue;
+      const captain=!('alive' in b);
+      const reach=(PHYSICS_PROFILES[u.type]?.collisionRadius??C.radius)+(captain?C.leaderRadius:PHYSICS_PROFILES[b.type]?.collisionRadius??C.radius);
+      const dx=b.x-u.x,dy=b.y-u.y,d=Math.hypot(dx,dy);
+      if(d>=reach||d<1e-6)continue;
+      const nx=dx/d,ny=dy/d,closing=(u.vx-(b.vx||0))*nx+(u.vy-(b.vy||0))*ny;
+      if(closing<=0)continue;
+      const fixed=captain||b.id===s.actorId||b.type===13||b.reactorAttached||s.hammerLock?.id===b.id;
+      const inverseU=1/massOf(u),inverseB=fixed?0:1/massOf(b),j=(1+IMPACT.unitBounce)*closing/(inverseU+inverseB);
+      u.vx-=j*inverseU*nx;u.vy-=j*inverseU*ny;
+      if(!fixed){b.vx=(b.vx||0)+j*inverseB*nx;b.vy=(b.vy||0)+j*inverseB*ny;}
+      if(closing>=IMPACT.minChainSpeed)event(g,'chain-bump',{actor:u.id,target:b.id,speed:closing,x:(u.x+b.x)/2,y:(u.y+b.y)/2});
+    }
   }
   function nearestEnemy(g, source) {
     return alive(g, 1 - source.team).sort((a, b) => distance(source, a) - distance(source, b) || a.id.localeCompare(b.id))[0] || null;
@@ -567,7 +622,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     const iceFactor=frostStatusActive(target)?(F.glacial?.incomingDisplacementFactor??.7):1;
     target.vx=(target.vx||0)+dx/mag*amount*F.pushScale*iceFactor;
     target.vy=(target.vy||0)+dy/mag*amount*F.pushScale*iceFactor;
-    event(g, 'push', { target: target.id, source, x: target.x, y: target.y, oldX, oldY });
+    event(g, 'push', { target: target.id, source, x: target.x, y: target.y, oldX, oldY, speed: Math.hypot(target.vx,target.vy) });
   }
   function ability(g, source, target, power, direction) {
     if(!g.special || source.id!==g.activeId || g.shot.specialDone)return;
@@ -605,10 +660,11 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     const first=!g.shot.firstHit;
     const amount=damageOverride===null?(TYPES[source.type].attack*power+(g.shot.bonus||0))*damageMultiplier*formation(g,source.team)+(first&&g.focus?F.focusDamage:0):damageOverride;
     g.shot.firstHit=true;g.shot.bonus=0;
+    const ressaltoCharges=spendRessalto(g,source,target);
     const rebate=source.type===5&&tag==='enemy'&&g.shot.rebateArmed?6:0;
     const rebaterImpactMultiplier=source.type===5?(g.shot?.rebaterAllyMultiplier||1):1;
     const impactTag=source.type===5&&(tag==='enemy'||tag==='leader')?'rebater-impact':tag;
-    applyDamage(g,target,amount*rebaterImpactMultiplier+rebate,source.id,impactTag);
+    applyDamage(g,target,amount*rebaterImpactMultiplier+rebate+ressaltoCharges*RESSALTO.damagePerBounce,source.id,impactTag);
     if(rebate){g.shot.rebateArmed=false;event(g,'rebate-hit',{actor:source.id,target:target.id,x:target.x,y:target.y});}
     if(source.type===2&&'alive' in target&&target.alive&&target.hp>0)activateFrostStatus(g,target,source);
     const frostRank=Math.min(3,g.shot.glacialRank||0);
@@ -619,7 +675,11 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       event(g,'freeze',{actor:source.id,target:target.id,rank:frostRank,damage:dealt,bonus:frostDamage,slowPercent,x:target.x,y:target.y});
     }
     ability(g,source,target,power,direction);
-    if('alive' in target){const profile=PHYSICS_PROFILES[source.type];if(profile?.impactStyle==='two-hit-hammer'){target.vx=0;target.vy=0;}else if(source.type!==0&&source.type!==11){const drillForceMultiplier=source.type===7&&g.shot?.drillRank===1?F.drillForceMultiplier[1]:1;const rebaterBumpMultiplier=source.type===5?(g.shot?.rebaterAllyMultiplier||1):1;displace(g,target,direction.x,direction.y,(profile?.pushImpulse??180)*(target.marked?1.25:1)*(g.vector?1.25:1)*drillForceMultiplier*rebaterBumpMultiplier,source.id);}}
+    if('alive' in target){const profile=PHYSICS_PROFILES[source.type];if(profile?.impactStyle==='two-hit-hammer'){target.vx=0;target.vy=0;}else if(source.type!==0&&source.type!==11){const drillForceMultiplier=source.type===7&&g.shot?.drillRank===1?F.drillForceMultiplier[1]:1;
+      /* Empurrão = velocidade contra o alvo × razão de massas. Cargas do Goblin já entram pela velocidade. */
+      const share=2*massOf(source)/(massOf(source)+massOf(target)),style=(profile?.pushImpulse??IMPACT.referencePush)/IMPACT.referencePush;
+      const push=direction.speed*IMPACT.transfer*share*style*(target.marked?1.25:1)*(g.vector?1.25:1)*drillForceMultiplier*(1+ressaltoCharges*RESSALTO.pushPerBounce);
+      displace(g,target,direction.x,direction.y,Math.min(IMPACT.maxPush,push),source.id);}}
     target.marked=false;
     if(target.echoMark){target.echoMark=false;applyDamage(g,target,10,source.id,'mark');}
     settleDeaths(g);
@@ -642,8 +702,9 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   }
   function resolveFurnaceExplosion(g, source, centerTarget, plan) {
     const furnace=F.furnace||{};
-    applyDamage(g,centerTarget,furnace.contactDamage??20,source.id,'furnace-contact');
-    event(g,'furnace-contact',{actor:source.id,target:centerTarget.id,x:centerTarget.x,y:centerTarget.y,amount:furnace.contactDamage??20});
+    const contactDamage=(furnace.contactDamage??20)+spendRessalto(g,source,centerTarget)*RESSALTO.damagePerBounce;
+    applyDamage(g,centerTarget,contactDamage,source.id,'furnace-contact');
+    event(g,'furnace-contact',{actor:source.id,target:centerTarget.id,x:centerTarget.x,y:centerTarget.y,amount:contactDamage});
     event(g,'explosion',{actor:source.id,target:centerTarget.id,x:plan.x,y:plan.y,radius:plan.radius,maxDamage:plan.maxDamage,baseDamage:plan.baseDamage,bonusPercent:plan.bonusPercent,allyCount:plan.allyCount,durationSeconds:plan.durationSeconds,targetCount:plan.targets.length,targets:plan.targets.map(item=>({id:item.unit.id,distance:item.distance,damage:item.damage}))});
     for(const item of plan.targets){
       if(!item.unit.alive||item.unit.hp<=0)continue;
@@ -676,7 +737,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     const allyRank=s.comboIds.length,combo=COMBO_PROFILES[ally.type];
     if(!combo||combo.key==='echo')return;
     s.comboCount++;
-    if(s.comboCount===4&&g.specialization==='conductor')g.leaders[g.team].energy=Math.min(6,g.leaders[g.team].energy+1);
+    if(s.comboCount===4&&g.specialization==='conductor')g.leaders[g.team].energy=Math.min(C.maxEnergy,g.leaders[g.team].energy+1);
     g.bestCombo=Math.max(g.bestCombo,s.comboCount);
     event(g,'combo',{actor:ally.id,target:target.id,count:s.comboCount,effect:combo.name,creature:ally.type,x:ally.x,y:ally.y,toX:target.x,toY:target.y});
     let damage=combo.damage;
@@ -747,6 +808,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     g.phase = 'moving';
     g.shot = { actorId: a.id, vx: v.vx, vy: v.vy, elapsed: 0, ticks: 0, bounces: 0,
       hitIds: [], comboIds: [], furnaceAllyIds: [], furnaceAllyCount: 0, rebaterAllyCount: 0, rebaterAllyMultiplier: 1, comboCount: 0, glacialRank: 0, drillRank: 0, turbineRank: 0, turbineImpact: false, echoBumpIds: [], echoPassLocks: {}, guardUsed: [false, false],
+      launchSpeed: Math.hypot(v.vx,v.vy), ressalto: !!g.ressalto, ressaltoBounces: 0, ressaltoCharges: 0, ressaltoFrom: { x: a.x, y: a.y },
       damageByTarget: {}, eventsCount: g.max?1:0, focus: g.focus, done: false, solidContact: null, trail: [],
       rebaterLaunchSpeed: Math.hypot(v.vx,v.vy), rebaterMaxSpeed: Math.hypot(v.vx,v.vy)*REBATER_MAX_SPEED_MULTIPLIER,
       echoLaunchSpeed: Math.hypot(v.vx,v.vy), echoGhostPath:null, echoGhost:null, echoGhostDone:false, echoAllyIds:[], echoAllyRank:0, echoDamageBonus:0,
@@ -902,16 +964,17 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       const oldX=u.x,oldY=u.y;u.x+=u.vx*C.dt;u.y+=u.vy*C.dt;
       const stepX=u.x-oldX,stepY=u.y-oldY;
       let wall=null;
-      if(u.x<C.left+C.radius){u.x=C.left+C.radius;u.vx=Math.abs(u.vx)*C.wallBounce;wall='left';}
-      if(u.x>C.right-C.radius){u.x=C.right-C.radius;u.vx=-Math.abs(u.vx)*C.wallBounce;wall='right';}
-      if(u.y<C.top+C.radius){u.y=C.top+C.radius;u.vy=Math.abs(u.vy)*C.wallBounce;wall='top';}
-      if(u.y>C.bottom-C.radius){u.y=C.bottom-C.radius;u.vy=-Math.abs(u.vy)*C.wallBounce;wall='bottom';}
+      if(u.x<C.left+C.radius){u.x=C.left+C.radius;u.vx=Math.abs(u.vx)*IMPACT.wallNormal;u.vy*=IMPACT.wallTangent;wall='left';}
+      if(u.x>C.right-C.radius){u.x=C.right-C.radius;u.vx=-Math.abs(u.vx)*IMPACT.wallNormal;u.vy*=IMPACT.wallTangent;wall='right';}
+      if(u.y<C.top+C.radius){u.y=C.top+C.radius;u.vy=Math.abs(u.vy)*IMPACT.wallNormal;u.vx*=IMPACT.wallTangent;wall='top';}
+      if(u.y>C.bottom-C.radius){u.y=C.bottom-C.radius;u.vy=-Math.abs(u.vy)*IMPACT.wallNormal;u.vx*=IMPACT.wallTangent;wall='bottom';}
       const danger=wall&&((wall==='left'||wall==='right')?u.y>=240&&u.y<=360:u.x>=420&&u.x<=540);
       if(wall&&(danger||g.wall)){
         const key=u.id+wall;s.wallHits=s.wallHits||{};
         if((s.wallHits[key]||0)<2){s.wallHits[key]=(s.wallHits[key]||0)+1;applyDamage(g,u,12+(g.specialization==='strategist'&&!s.strategistUsed?4:0),a.id,'wall');s.strategistUsed=true;s.comboCount++;event(g,'combo',{actor:a.id,target:u.id,count:s.comboCount,x:u.x,y:u.y,toX:u.x,toY:u.y});}
       }
-      const damp=Math.pow(C.damping,C.dt*60);u.vx*=damp;u.vy*=damp;
+      const pushedSpeed=Math.hypot(u.vx,u.vy);
+      if(pushedSpeed>0){const keep=slowed(pushedSpeed,C.dt)/pushedSpeed;u.vx*=keep;u.vy*=keep;collidePushed(g,u);}
       if(Math.hypot(u.vx,u.vy)<C.stopSpeed)u.vx=u.vy=0;
       separate(g,u);
     }
@@ -1042,7 +1105,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       }
       if(hit.type==='echo-enemy'){
         const target=unit(g,hit.id);if(target&&!s.hitIds.includes(target.id)){
-          s.hitIds.push(target.id);const amount=(TYPES[a.type].attack+(s.echoDamageBonus||0))*formation(g,a.team),dealt=applyDamage(g,target,amount,a.id,'echo-pass-hit');
+          s.hitIds.push(target.id);const amount=(TYPES[a.type].attack+(s.echoDamageBonus||0))*formation(g,a.team)+spendRessalto(g,a,target)*RESSALTO.damagePerBounce,dealt=applyDamage(g,target,amount,a.id,'echo-pass-hit');
           event(g,'echo-pass-hit',{actor:a.id,target:target.id,x:a.x,y:a.y,amount:dealt,comboRank:s.echoAllyRank||0,damageBonus:s.echoDamageBonus||0});settleDeaths(g);
         }
         continue;
@@ -1052,14 +1115,14 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
         if(target&&!s.lullaEnemyIds.includes(target.id)){
           s.lullaEnemyIds.push(target.id);
           const rank=Math.min(3,s.lullaEnemyIds.length),baseDamage=LULLA_TENTACLES.damage[rank],multiplier=s.lullaDamageMultiplier||1;
-          const dealt=applyDamage(g,target,Math.round(baseDamage*multiplier),a.id,'lulla-tentacle');
+          const dealt=applyDamage(g,target,Math.round(baseDamage*multiplier)+spendRessalto(g,a,target)*RESSALTO.damagePerBounce,a.id,'lulla-tentacle');
           event(g,'lulla-tentacle',{actor:a.id,target:target.id,rank,baseDamage,multiplier,amount:dealt,x:target.x,y:target.y});settleDeaths(g);
         }
         remaining=advancePassThrough(a,s,remaining);
         continue;
       }
       if (hit.type === 'guard') { triggerGuard(g, hit.team, a); continue; }
-      let nx, ny, rebaterFreshEnemyHit=false;
+      let nx, ny, rebaterFreshEnemyHit=false, surface=hit.type==='enemy'?null:hit.type, stopsHere=false;
       if(hit.type==='test-barrier'){
         nx=hit.nx;ny=hit.ny;const barrier=hit.barrier,key=barrier.id+'|'+a.id;
         s.testBarrierHitIds=s.testBarrierHitIds||[];
@@ -1077,6 +1140,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
         const ddx = a.x - target.x, ddy = a.y - target.y, mag = Math.hypot(ddx, ddy) || 1;
         nx = ddx / mag; ny = ddy / mag;
         if (!s.solidContact) s.solidContact = { id: target.id, x: a.x, y: a.y };
+        const normalSpeed=Math.max(0,-(s.vx*nx+s.vy*ny));
+        if(!friendlyCaptain){surface=null;stopsHere=!IMPACT.keepsMoving.includes(a.type);}
         const contactSpeed=Math.hypot(s.vx,s.vy),profile=PHYSICS_PROFILES[a.type];
         const heavyContact=profile?.impactStyle==='two-hit-hammer'&&(hit.type==='leader'||(hit.type==='enemy'&&!s.hammerUsed));
         if(hit.type==='leader')event(g,'captain-contact',{team:target.team,attacker:a.id,target:target.id,friendly:friendlyCaptain,x:target.x,y:target.y});
@@ -1112,7 +1177,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
             if(a.type===7&&freshTarget){s.vx*=drillForceMultiplier;s.vy*=drillForceMultiplier;}
             const orbitalRank=a.type===14?Math.min(3,s.orbitRank||0):0;
             const orbitalDamage=a.type===14?ORBITAL_SHOCK.damage[orbitalRank]:null;
-            attack(g,a,target,1,hit.type,{x:s.vx,y:s.vy},(heavyContact?profile.impactDamageMultiplier:1)*drillDamageMultiplier,orbitalDamage);
+            attack(g,a,target,1,hit.type,{x:-nx,y:-ny,speed:normalSpeed},(heavyContact?profile.impactDamageMultiplier:1)*drillDamageMultiplier,orbitalDamage);
             if(a.type===14)applyOrbitalShock(g,a,target,{x:s.vx,y:s.vy});
           }
         }
@@ -1136,10 +1201,15 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
         }
       }
       if(s.pierce&&hit.type==='enemy'){s.pierce=false; a.x+=s.vx*C.dt;a.y+=s.vy*C.dt;continue;}
+      if(stopsHere){s.vx=0;s.vy=0;break;}
+      const speedBefore=Math.hypot(s.vx,s.vy);
       const dot = s.vx * nx + s.vy * ny;
       if (dot < 0) { s.vx -= 2 * dot * nx; s.vy -= 2 * dot * ny; }
-      const restitution = a.type===5 ? .9 : hit.type === 'wall' ? C.wallBounce : C.enemyBounce;
-      s.vx *= restitution; s.vy *= restitution;
+      /* A parede tira força da batida, não do deslizamento: raspar custa pouco, bater de frente custa mais. */
+      const normalKeep=a.type===5?.9:IMPACT.wallNormal,along=s.vx*nx+s.vy*ny;
+      const tangentX=(s.vx-along*nx)*IMPACT.wallTangent,tangentY=(s.vy-along*ny)*IMPACT.wallTangent;
+      s.vx=along*normalKeep*nx+tangentX;s.vy=along*normalKeep*ny+tangentY;
+      if(surface)chargeRessalto(g,a,speedBefore,surface);
       if(a.type===5&&rebaterFreshEnemyHit){
         const speedBefore=Math.hypot(s.vx,s.vy),speedCap=s.rebaterMaxSpeed||Infinity;
         const gain=Math.min(REBATER_ENEMY_SPEED_GAIN,speedCap/(speedBefore||1));
@@ -1147,7 +1217,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
         event(g,'rebater-enemy-boost',{actor:a.id,x:a.x,y:a.y,gain,speedBefore,speedAfter:Math.hypot(s.vx,s.vy),speedCap});
       }
       /* Nudge inward after every reflection: avoids t=0 wall recontacts at high speed. */
-      a.x += nx * .75; a.y += ny * .75;
+      a.x += nx * .05; a.y += ny * .05;
       s.bounces++;
       if(a.type===5&&(hit.type==='wall'||hit.type==='enemy')&&(s.rebateCount||0)<4){
         s.rebateArmed=true;s.rebateCount=(s.rebateCount||0)+1;
@@ -1156,12 +1226,12 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     }
     const speed = Math.hypot(s.vx, s.vy);
     const settlingLulla=g.testArena&&a.type===15&&s.elapsed>=LULLA_TEST.settleAfterSeconds;
-    const factor = Math.pow(C.damping*(settlingLulla?LULLA_TEST.settleDamping:1), C.dt * 60);
+    const factor = speed>0?slowed(speed,C.dt)/speed*(settlingLulla?Math.pow(LULLA_TEST.settleDamping,C.dt*60):1):0;
     s.vx *= factor; s.vy *= factor;
     s.elapsed += C.dt; s.ticks++;
     if (s.ticks % 3 === 0) { s.trail.push({ x: a.x, y: a.y }); if (s.trail.length > 28) s.trail.shift(); }
     if(s.echoGhostPath&&s.ticks%2===0&&s.echoGhostPath.length<ECHO_GHOST.maxPathPoints)s.echoGhostPath.push({x:a.x,y:a.y});
-    const shouldEnd=!a.alive || (!s.hammerPending && speed < C.stopSpeed && alive(g,1-a.team).every(u=>Math.hypot(u.vx||0,u.vy||0)<C.stopSpeed)) || s.elapsed >= C.maxSeconds || s.bounces >= C.maxBounces;
+    const shouldEnd=!a.alive || (!s.hammerPending && speed < C.stopSpeed && g.units.every(u=>!u.alive||u.id===a.id||Math.hypot(u.vx||0,u.vy||0)<C.stopSpeed)) || s.elapsed >= C.maxSeconds || s.bounces >= C.maxBounces;
     if(shouldEnd){
       if(a.type===11&&s.echoGhostPath?.length>1&&!s.echoGhostDone){
         const path=s.echoGhostPath.slice(),ghostSpeed=Math.max(ECHO_GHOST.minSpeed,(s.echoLaunchSpeed||speed)*ECHO_GHOST.speedFactor);
@@ -1195,21 +1265,24 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     return copy;
   }
   function preview(g, dx, dy) {
-    const copy = clone(g), points = [], a = active(copy);
-    if (!a || !startShot(copy, dx, dy)) return { points, impact: null, combos: 0 };
+    const copy = clone({ ...g, events: [], records: [] }), points = [], ressaltos = [], a = active(copy);
+    if (!a || !startShot(copy, dx, dy)) return { points, ressaltos, impact: null, combos: 0 };
     points.push({ x: a.x, y: a.y });
     for (let i = 0; i < 700 && !copy.shot.done; i++) {
       const eventStart = copy.events.length;
       stepShot(copy);
-      for (const e of copy.events.slice(eventStart)) if (e.type === 'bounce') points.push({ x: e.x, y: e.y });
+      for (const e of copy.events.slice(eventStart)) {
+        if (e.type === 'bounce') points.push({ x: e.x, y: e.y });
+        if (e.type === 'ressalto-bounce') ressaltos.push({ x: e.x, y: e.y });
+      }
       if (copy.shot.solidContact) {
         points.push({ x: copy.shot.solidContact.x, y: copy.shot.solidContact.y });
-        return { points, impact: copy.shot.solidContact, combos: copy.shot.comboCount };
+        return { points, ressaltos, impact: copy.shot.solidContact, combos: copy.shot.comboCount };
       }
       if (i % 3 === 0) points.push({ x: a.x, y: a.y });
     }
     points.push({ x: a.x, y: a.y });
-    return { points, impact: null, combos: copy.shot.comboCount };
+    return { points, ressaltos, impact: null, combos: copy.shot.comboCount };
   }
   function castAnchorVortex(g,x,y) {
     const a=active(g);if(g.winner!==null||g.phase!=='planning'||!a||!a.alive||a.type!==12||a.cooldown>0||!Number.isFinite(x)||!Number.isFinite(y))return false;
@@ -1285,12 +1358,14 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     }
     const divisions = easy ? 12 : 32;
     for (let i = 0; i < divisions; i++) candidates.push({ dx: Math.cos(i / divisions * Math.PI * 2) * C.maxDrag, dy: Math.sin(i / divisions * Math.PI * 2) * C.maxDrag });
+    /* O histórico da partida não muda a simulação; copiá-lo a cada candidato deixava a IA lenta em jogos longos. */
+    const bare = { ...g, events: [], records: [] };
     const originalEnemy = alive(g, 1 - g.team).reduce((v, u) => v + u.hp, 0);
     const originalOwn = alive(g, g.team).reduce((v, u) => v + u.hp, 0);
     const reactorThreats=alive(g,1-g.team).filter(u=>u.type===13&&u.reactorAttached&&Math.hypot(u.x-g.leaders[g.team].x,u.y-g.leaders[g.team].y)<=F.reactorBlastRadius);
     let best = null, bestScore = -Infinity;
     for (const candidate of candidates) {
-      const result = simulate(g, candidate.dx, candidate.dy);
+      const result = simulate(bare, candidate.dx, candidate.dy);
       const enemyDamage = originalEnemy - alive(result, 1 - g.team).reduce((v, u) => v + u.hp, 0);
       const ownLoss = originalOwn - alive(result, g.team).reduce((v, u) => v + u.hp, 0);
       const reactorDefense=reactorThreats.reduce((total,threat)=>{const after=unit(result,threat.id);const lost=threat.hp-(after?.hp||0);return total+lost+(after?.alive?0:220);},0);
@@ -1300,7 +1375,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
         + result.shot.comboCount * 1.4 + reactorDefense * 8;
       if (!alive(result, 1 - g.team).length || result.leaders[1 - g.team].hp <= 0) score += 1000;
       if (!alive(result, g.team).length || result.leaders[g.team].hp <= 0) score -= 1000;
-      if (score > bestScore) { bestScore = score; best = candidate; }
+      if (score > bestScore) { bestScore = score; best = { ...candidate, score }; }
     }
     if (easy && best && random(g) < .2) {
       const angle = Math.atan2(best.dy, best.dx) + (random(g) - .5) * .13;
@@ -1309,7 +1384,24 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     }
     return best;
   }
-  globalThis.EloEngine = Object.freeze({ C, ANCHOR, TYPES, PHYSICS_PROFILES, COMBO_PROFILES, clone, scaleFieldX, clamp, distance, alive, active, unit, leaderById, entity, createGame, beginTurn, useSkill, castAnchorVortex, stepWorld, shotVector, startShot, startPortal, stepShot, finishShot, simulate, preview, chooseAI, checkVictory, separate });
+  /* Turno da IA: cura se precisa; senão compara Sobrecarga com Ressalto e gasta no melhor tiro. */
+  function chooseTurnAI(g) {
+    const leader=g.leaders[g.team],wounded=alive(g,g.team).reduce((sum,u)=>sum+u.maxHP-u.hp,0);
+    if(wounded>=35&&leader.energy>=C.healCost&&useSkill(g,'heal'))return chooseAI(g);
+    const options=['focus'];
+    if(g.difficulty!=='relaxed'&&leader.energy>=RESSALTO.cost)options.push('ressalto');
+    let best=null;
+    for(const key of options){
+      const copy=clone({...g,events:[],records:[]}),used=useSkill(copy,key);
+      if(!used&&best)continue;
+      const choice=chooseAI(copy);
+      if(choice&&(!best||choice.score>best.choice.score))best={choice,key:used?key:null,rng:copy.rng};
+    }
+    if(!best)return null;
+    g.rng=best.rng;if(best.key)useSkill(g,best.key);
+    return best.choice;
+  }
+  globalThis.EloEngine = Object.freeze({ IMPACT, RESSALTO, massOf, chooseTurnAI, C, ANCHOR, TYPES, PHYSICS_PROFILES, COMBO_PROFILES, clone, scaleFieldX, clamp, distance, alive, active, unit, leaderById, entity, createGame, beginTurn, useSkill, castAnchorVortex, stepWorld, shotVector, startShot, startPortal, stepShot, finishShot, simulate, preview, chooseAI, checkVictory, separate });
 })();
 
 </script>
@@ -1508,8 +1600,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     for(const team of [0,1]){
       const prefix=team?'enemy':'player', l=game.leaders[team];
       $(prefix+'HP').textContent=`${l.hp} / ${l.maxHP}`;$(prefix+'Bar').style.width=`${Math.max(0,l.hp/l.maxHP*100)}%`;
-      $(prefix+'Energy').textContent=`${l.energy}/6`;
-      $(prefix+'Pips').innerHTML=Array.from({length:6},(_,i)=>`<i class="${i<l.energy?'on':''}"></i>`).join('');
+      $(prefix+'Energy').textContent=`${l.energy}/${C.maxEnergy}`;
+      $(prefix+'Pips').innerHTML=Array.from({length:C.maxEnergy},(_,i)=>`<i class="${i<l.energy?'on':''}"></i>`).join('');
       for(const u of game.units.filter(u=>u.team===team)){
         const card=document.querySelector(`[data-unit="${u.id}"]`);if(!card)continue;
         card.classList.toggle('selected',scene==='game'&&u.id===game.activeId);card.classList.toggle('enemy-selected',team===1&&u.id===game.activeId&&scene==='game');card.classList.toggle('dead',!u.alive);
@@ -1531,7 +1623,10 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     $('healBtn').disabled=!isHuman||!!drag||energy<C.healCost||!wounded||game.usedSkills.length>0;
     $('focusBtn').disabled=!isHuman||!!drag||energy<C.focusCost||game.usedSkills.length>0;
     $('focusBtn').classList.toggle('activated',game.focus);
-    $('skillsNote').textContent=game.focus?'Sobrecarga: +8 no primeiro impacto.':local?`Habilidades da equipe ${teamName(game.team)}. +2 energia por turno.`:'+2 energia por turno; máximo 6. Uma habilidade do comandante por turno.';
+    $('ressaltoBtn').textContent=game.ressalto?'Ressalto armado':`Ressalto · ${E.RESSALTO.cost}`;
+    $('ressaltoBtn').disabled=!isHuman||!!drag||!game.ressalto&&(energy<E.RESSALTO.cost||game.usedSkills.length>0||E.RESSALTO.blockedTypes.includes(E.active(game)?.type)||!!E.active(game)?.reactorAttached);
+    $('ressaltoBtn').classList.toggle('activated',!!game.ressalto);$('ressaltoBtn').setAttribute('aria-pressed',String(!!game.ressalto));
+    $('skillsNote').textContent=game.ressalto?`Ressalto: até ${E.RESSALTO.maxBounces} ricochetes em parede ou obstáculo aceleram e somam +${E.RESSALTO.damagePerBounce} de dano cada.`:game.focus?'Sobrecarga: +8 no primeiro impacto.':local?`Habilidades da equipe ${teamName(game.team)}. +2 energia por turno.`:'+2 energia por turno; máximo 10. Uma habilidade do comandante por turno.';
     $('cancelBtn').hidden=!drag&&!anchorTargeting;
     $('cancelBtn').textContent=anchorTargeting?'Cancelar morteiro · Esc':'Cancelar mira · Esc';
     $('specialBtn').setAttribute('aria-pressed',String(anchorTargeting));
@@ -1550,7 +1645,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     if(guidedPractice&&scene==='game'&&humanTurn()&&game.phase==='planning'){
       const next=!guidedDone.aim?['TREINO 1/4 · PUXE O MONSTRO','Segure a unidade destacada. Puxe o dedo para trás, afastando do alvo, e solte para lançar.']:
         !guidedDone.combo?['TREINO 2/4 · ARREMESSE EM UM ALIADO','Na próxima mira, passe por um aliado antes de atingir o rival. O contato ativa o combo.']:
-        !guidedDone.captain?['TREINO 3/4 · USE O CAPITÃO','Antes do tiro, teste uma habilidade do capitão. Energia: 3 no início, depois +2 por turno seu, até 6.']:
+        !guidedDone.captain?['TREINO 3/4 · USE O CAPITÃO','Antes do tiro, teste uma habilidade do capitão. Energia: 5 no início, depois +2 por turno seu, até 10.']:
         !guidedDone.special?['TREINO 4/4 · USE O ESPECIAL DA UNIDADE','O especial muda com a criatura ativa. Pode ser usado antes do tiro quando estiver pronto.']:
         ['CHECKLIST 4/4 · PRATIQUE LIVRE','Você explorou mira, combo e poderes. O treino segue aberto para novas tentativas e ajustes.'];
       $('statusTitle').textContent=next[0];$('statusSub').textContent=next[1];
@@ -1562,8 +1657,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     body.replaceChildren();
     E.PHYSICS_PROFILES.forEach((profile,index)=>{
       const row=document.createElement('tr');if(profile.impactStyle==='two-hit-hammer')row.dataset.calibration='first';
-      const impact=profile.impactStyle==='two-hit-hammer'?'Para, prende e aplica martelada':profile.impactStyle==='blast-on-contact'?'Explosão até '+profile.blastMaxDamage+'; raio '+profile.blastRadius+'× criatura':'Ricochete base; medir';
-      const values=[T[index].name,profile.role,profile.weightClass,`${profile.collisionRadius} px`,`${Math.round(profile.maxSpeed*profile.launchMultiplier)} px/s`,String(profile.pushImpulse),String(T[index].attack),impact];
+      const impact=profile.impactStyle==='two-hit-hammer'?'Para, prende e aplica martelada':profile.impactStyle==='blast-on-contact'?'Explosão até '+profile.blastMaxDamage+'; raio '+profile.blastRadius+'× criatura':E.IMPACT.keepsMoving.includes(index)?'Segue em movimento após o adversário':'Para no primeiro adversário';
+      const values=[T[index].name,profile.role,profile.weightClass,`${profile.collisionRadius} px`,`${Math.round(profile.maxSpeed*profile.launchMultiplier)} px/s`,profile.pushImpulse?`${Math.round(profile.pushImpulse/E.IMPACT.referencePush*100)}% · massa ${E.massOf({type:index})}`:`Nenhum · massa ${E.massOf({type:index})}`,String(T[index].attack),impact];
       for(const value of values){const cell=document.createElement('td');cell.textContent=value;row.append(cell);}
       body.append(row);
     });
@@ -1934,8 +2029,16 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
         ring(e.x,e.y,T[target.type].color,55);floating(e.x,e.y,'KO','#f1eee0');tone('death');
         addLog(`${T[target.type].name} de ${teamName(e.team)} foi derrotado.`,'hit');
         for(let i=0;i<10;i++){const angle=i/10*Math.PI*2;effects.push({kind:'spark',x:e.x,y:e.y,vx:Math.cos(angle)*65,vy:Math.sin(angle)*65,color:T[target.type].color,age:0,life:VFX.beamLife5});}
-      } else if(e.type==='push'){beam(e.oldX,e.oldY,e.x,e.y,'#a8c8ff');}
-      else if(e.type==='skill')addLog(`${teamName(e.team)} usou ${e.key==='heal'?'Cura':'Foco'}.`,e.key==='heal'?'heal':'combo');
+      } else if(e.type==='push'){
+        /* Quanto mais forte o empurrão, mais estilhaços e tremor. */
+        const force=Math.min(1,(e.speed||0)/600);
+        if(force>.12)burst(e.x,e.y,'#a8c8ff',Math.round(4+force*10),50+force*130);
+        if(!reducedMotion)shake=Math.min(7,shake+force*3);
+      }
+      else if(e.type==='chain-bump'){const force=Math.min(1,e.speed/500);ring(e.x,e.y,'#a8c8ff',14+force*26);burst(e.x,e.y,'#dbe7ff',Math.round(3+force*6),40+force*80);tone('wall');}
+      else if(e.type==='ressalto-bounce'){ring(e.x,e.y,'#59e6ff',46);burst(e.x,e.y,'#59e6ff',10,130);floating(e.x,e.y-24,`RESSALTO ${e.charges}×`,'#9ff1ff',17);tone('combo');}
+      else if(e.type==='ressalto-hit'){ring(e.x,e.y,'#59e6ff',70);floating(e.x,e.y+34,`RESSALTO +${e.damage}`,'#9ff1ff',18);addLog(`Ressalto: tabela de ${e.charges} ricochete${e.charges===1?'':'s'}, +${e.damage} de dano.`,'combo');}
+      else if(e.type==='skill')addLog(`${teamName(e.team)} usou ${e.key==='heal'?'Cura':e.key==='ressalto'?'Ressalto':'Foco'}.`,e.key==='heal'?'heal':'combo');
       else if(e.type==='launch')tone('launch');
       else if(e.type==='shot-end'){
         addLog('Tiro: '+(e.damage||0)+' dano · '+e.combos+' assistências.','combo');
@@ -2187,6 +2290,9 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     if(e.type==='damage')return `${e.tag||'impacto'} · ${e.amount||0} dano`;
     if(e.type==='push')return 'bump / empurrão';
     if(e.type==='bounce')return 'parede · ricochete';
+    if(e.type==='chain-bump')return `choque em cadeia · ${Math.round(e.speed)} px/s`;
+    if(e.type==='ressalto-bounce')return `Ressalto · carga ${e.charges}`;
+    if(e.type==='ressalto-hit')return `Ressalto · +${e.damage} dano`;
     if(e.type==='rebater-enemy-boost')return 'Goblin Estilingue · BUMP +20%';
     if(e.type==='test-barrier-create')return `Tartaruga de Guerra · barreira ${Math.round(e.length||0)} px`;
     if(e.type==='test-barrier-bounce')return `Barreira · ricochete${e.bonusDamage?` +${e.bonusDamage}`:''}`;
@@ -2477,6 +2583,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       if(u.slowNextForce>0){c.save();c.font='bold 8px system-ui';c.textAlign='center';const label=`−${u.slowNextForce}%`;const badgeWidth=36;c.fillStyle='#102d38e8';c.strokeStyle='#72dfff';c.lineWidth=1;c.beginPath();c.roundRect(u.x+17,u.y-31,badgeWidth,15,6);c.fill();c.stroke();c.fillStyle='#b8f2ff';c.fillText(label,u.x+35,u.y-20);c.restore();}
       if(!moving){c.save();c.textAlign='center';c.font=selected?'bold 10px system-ui':'bold 9px system-ui';c.fillStyle=selected?'#ffffff':color;c.shadowColor='#06100f';c.shadowBlur=4;c.fillText(T[u.type].name,u.x,u.y+visualRadius+24);c.restore();}
       if(u.type===13&&u.reactorAttached){const turnsLeft=Math.max(0,REACTOR_UI.countdownTurns-(u.reactorTurns||0)),armed=!!u.reactorArmed,label=armed?'⚠ EXPLODE NA PRÓXIMA VEZ':`⏳ BOMBA · ${turnsLeft}`;const danger=game.leaders.find(l=>l.team!==u.team&&Math.hypot(l.x-u.x,l.y-u.y)<=REACTOR_UI.blastRadius);c.save();c.textAlign='center';c.font='bold 8px system-ui';const width=armed?132:70;c.fillStyle=armed?'#5c1926e8':'#293917e8';c.strokeStyle=armed?'#ff697f':'#d7f47a';c.lineWidth=1;c.beginPath();c.roundRect(u.x-width/2,u.y-visualRadius-26,width,16,6);c.fill();c.stroke();c.fillStyle=armed?'#ffd2da':'#e6ffae';c.fillText(label,u.x,u.y-visualRadius-15);if(danger){c.strokeStyle='#ff697faa';c.setLineDash([3,3]);c.beginPath();c.moveTo(u.x,u.y);c.lineTo(danger.x,danger.y);c.stroke();c.setLineDash([]);}c.restore();}
+      if(selected&&game.ressalto){c.strokeStyle='#59e6ff';c.lineWidth=2;c.beginPath();c.arc(u.x,u.y,C.radius+12,0,Math.PI*2);c.stroke();}
       if(selected&&game.focus){c.strokeStyle=gold+'99';c.lineWidth=1;c.beginPath();c.arc(u.x,u.y,C.radius+12,0,Math.PI*2);c.stroke();}
     }
   }
@@ -2517,6 +2624,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     if(trace.portal){c.strokeStyle='#d5b5ffcc';c.fillStyle='#d5b5ff18';c.lineWidth=2;c.beginPath();c.arc(trace.impact.x,trace.impact.y,trace.radius,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#f0dcff';c.font='bold 10px system-ui';c.textAlign='center';c.fillText('PORTAL · DANO RADIAL',trace.impact.x,trace.impact.y-trace.radius-10);c.restore();return;}
     c.strokeStyle=color+'1d';c.lineWidth=testArenaActive?18:12;c.lineCap='round';c.beginPath();trace.points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.stroke();
     c.strokeStyle=color+'e5';c.lineWidth=2;c.setLineDash([2,7]);c.lineDashOffset=-visualTime*12;c.beginPath();trace.points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));c.stroke();c.setLineDash([]);
+    for(const [i,p] of (trace.ressaltos||[]).entries()){c.save();c.strokeStyle='#59e6ff';c.fillStyle='#59e6ff33';c.lineWidth=2;c.beginPath();c.arc(p.x,p.y,13,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#c9f8ff';c.font='bold 11px system-ui';c.textAlign='center';c.fillText(`${i+1}×`,p.x,p.y+4);c.restore();}
     if(trace.impact){const impactRadius=testArenaActive?Math.max(36,C.radius*2.15):8;c.save();c.fillStyle=gold+'26';c.strokeStyle=gold+'d8';c.lineWidth=testArenaActive?1.7:1.4;c.beginPath();c.arc(trace.impact.x,trace.impact.y,impactRadius,0,Math.PI*2);c.fill();c.stroke();c.beginPath();c.moveTo(trace.impact.x-13,trace.impact.y);c.lineTo(trace.impact.x+13,trace.impact.y);c.moveTo(trace.impact.x,trace.impact.y-13);c.lineTo(trace.impact.x,trace.impact.y+13);c.stroke();c.font='bold 8px system-ui';c.textAlign='center';c.fillStyle='#ffeac0';c.fillText('IMPACTO',trace.impact.x,trace.impact.y-impactRadius-7);c.restore();}
     const length=Math.hypot(aim.dx,aim.dy),cap=Math.min(length,C.maxDrag),dx=length?aim.dx/length:0,dy=length?aim.dy/length:0;c.strokeStyle=color+'72';c.lineWidth=1;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(a.x-dx*cap,a.y-dy*cap);c.stroke();c.fillStyle=color;c.beginPath();c.arc(a.x-dx*cap,a.y-dy*cap,4,0,Math.PI*2);c.fill();if(!enemy){const barX=C.width/2-88;c.fillStyle='#081710';c.fillRect(barX,585,176,5);c.fillStyle=gold;c.fillRect(barX,585,176*cap/C.maxDrag,5);c.font='bold 8px system-ui';c.fillStyle='#d6d6ba';c.textAlign='right';c.fillText(`FORÇA ${Math.round(cap/C.maxDrag*100)}%`,barX-8,590);}c.restore();
   }
@@ -2639,11 +2747,8 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     aiDelay-=dt;if(aiDelay>0)return;
     if(!aiAim){
       const activeUnit=E.active(game);if(activeUnit?.type===12&&activeUnit.cooldown===0){const foes=E.alive(game,1-game.team);const point=foes.length?foes.reduce((p,u)=>({x:p.x+u.x/foes.length,y:p.y+u.y/foes.length}),{x:0,y:0}):{x:C.right-C.radius*ANCHOR.radiusInCreatureRadii,y:(C.top+C.bottom)/2};E.castAnchorVortex(game,point.x,point.y);consumeEvents();aiDelay=0;return;}
-      const wounded=E.alive(game,game.team).reduce((sum,u)=>sum+u.maxHP-u.hp,0);
       if(E.active(game)?.cooldown===0)E.useSkill(game,'special');
-      if(wounded>=35&&game.leaders[1].energy>=C.healCost)E.useSkill(game,'heal');
-      else if(game.leaders[1].energy>=C.focusCost)E.useSkill(game,'focus');
-      const choice=E.chooseAI(game);
+      const choice=E.chooseTurnAI(game);
       if(choice){aiAim={...choice,preview:E.preview(game,choice.dx,choice.dy)};aiDelay=.7;consumeEvents();}
     }else{
       const choice=aiAim;aiAim=null;E.startShot(game,choice.dx,choice.dy);accumulator=0;consumeEvents();
@@ -2691,7 +2796,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     picker.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{remember();selected=selected.filter(i=>i!==+b.dataset.remove);refreshPicker();});
     $('startBtn').disabled=selected.length!==4;$('startBtn').textContent=selected.length===4?'INICIAR BATALHA →':`ESCOLHA MAIS ${4-selected.length} UNIDADE${selected.length===3?'':'S'}`;
   }
-  const lessons=[{"title":"Como vencer","unit":0,"text":"Você vence ao zerar a vida do capitão rival ou derrotar todas as quatro unidades inimigas. Cada unidade sua que cai também remove 20 PV do seu capitão.","tip":"Acompanhe as barras de vida dos dois capitães no HUD.","tag":"OBJETIVO"},{"title":"Monte uma equipe de quatro","unit":3,"text":"Cada unidade tem ataque, vida e um especial próprio. Escolha quatro no catálogo e toque em uma carta para ver sua ficha. Duplas específicas ativam sinergias.","tip":"As sinergias de formação somam bônus de impacto até o limite indicado na tela de equipe.","tag":"EQUIPE"},{"title":"Um disparo por vez","unit":11,"text":"A partida alterna entre você e o adversário a cada jogada. A unidade ativa é escolhida pelo rodízio; na próxima vez da sua equipe, ele avança para a próxima unidade viva.","tip":"A seta e o aro verde mostram quem está ativo. Unidades derrotadas saem do rodízio.","tag":"TURNOS"},{"title":"Mire com o toque","unit":2,"text":"Toque na unidade destacada, puxe o dedo para trás na direção oposta ao disparo e solte. A linha pontilhada mostra uma previsão da rota e a barra indica a força do arrasto.","tip":"Arrasto curto dá menos força. Se a mira não servir, solte fora da arena ou toque em cancelar.","tag":"MIRA"},{"title":"Leia os ricochetes e impactos","unit":5,"text":"As bordas claras limitam o campo e fazem o lançamento ricochetear. As faixas vermelhas causam dano quando um inimigo empurrado bate nelas. Um tiro pode atingir mais de um alvo.","tip":"O ataque base vem da ficha da unidade. Posição e rota decidem quantos contatos você consegue.","tag":"MOVIMENTO"},{"title":"Use os aliados para formar elos","unit":6,"text":"Trace a rota através de um aliado antes de chegar ao rival. O aliado ativa sua assistência e ataca ou prepara um efeito. Cada aliado participa no máximo uma vez por disparo.","tip":"A prévia da mira indica quantos aliados estão na rota. Os efeitos dependem da unidade que você escolheu.","tag":"COMBOS"},{"title":"Gaste energia do capitão","unit":9,"text":"Você começa com 3 de energia. Depois recebe +2 no início de cada turno seu, até 6. Antes do disparo, use uma habilidade do capitão: Cura custa 2 e recupera até 20 PV; Sobrecarga custa 2 e soma 8 ao primeiro impacto.","tip":"Vetor (2), Circuito (3), Parede (3) e Protocolo (5) mostram o custo no botão. Só uma habilidade do capitão por turno.","tag":"CAPITÃO"},{"title":"Ative o especial de cada unidade","unit":7,"text":"O botão de especial muda conforme a unidade ativa. Ele pode atravessar, marcar, empurrar, curar ou atingir outros alvos, de acordo com a ficha. O especial recarrega após três turnos próprios completos.","tip":"O especial da unidade é separado da habilidade do capitão; use os dois no mesmo turno se ambos estiverem disponíveis.","tag":"PODERES"},{"title":"Entenda dano, escudos e combos","unit":10,"text":"Escudos absorvem dano antes da vida. Eventos de dano na mesma jogada elevam o multiplicador em 10%, até +40%. O V7 limita o dano por disparo a 70 por unidade e 45 por capitão; o Minotauro de Ferro pode chegar a 70 com os dois impactos.","tip":"Os efeitos e números são valores de teste desta versão; confira os números flutuantes e o registro de jogadas.","tag":"DANO"},{"title":"Agora pratique na arena","unit":13,"text":"O treino abre uma partida contra a IA no modo Explorador, usando este mesmo campo, as mesmas unidades e a física do V7. Cumpra os quatro desafios no quadro de estado durante a partida.","tip":"Arraste para mirar, tente um combo, use uma habilidade do capitão e depois um especial.","tag":"PRÁTICA"}];
+  const lessons=[{"title":"Como vencer","unit":0,"text":"Você vence ao zerar a vida do capitão rival ou derrotar todas as quatro unidades inimigas. Cada unidade sua que cai também remove 20 PV do seu capitão.","tip":"Acompanhe as barras de vida dos dois capitães no HUD.","tag":"OBJETIVO"},{"title":"Monte uma equipe de quatro","unit":3,"text":"Cada unidade tem ataque, vida e um especial próprio. Escolha quatro no catálogo e toque em uma carta para ver sua ficha. Duplas específicas ativam sinergias.","tip":"As sinergias de formação somam bônus de impacto até o limite indicado na tela de equipe.","tag":"EQUIPE"},{"title":"Um disparo por vez","unit":11,"text":"A partida alterna entre você e o adversário a cada jogada. A unidade ativa é escolhida pelo rodízio; na próxima vez da sua equipe, ele avança para a próxima unidade viva.","tip":"A seta e o aro verde mostram quem está ativo. Unidades derrotadas saem do rodízio.","tag":"TURNOS"},{"title":"Mire com o toque","unit":2,"text":"Toque na unidade destacada, puxe o dedo para trás na direção oposta ao disparo e solte. A linha pontilhada mostra uma previsão da rota e a barra indica a força do arrasto.","tip":"Arrasto curto dá menos força. Se a mira não servir, solte fora da arena ou toque em cancelar.","tag":"MIRA"},{"title":"Leia os ricochetes e impactos","unit":5,"text":"As bordas claras limitam o campo e fazem o lançamento ricochetear. As faixas vermelhas causam dano quando um inimigo empurrado bate nelas. Um tiro pode atingir mais de um alvo.","tip":"O ataque base vem da ficha da unidade. Posição e rota decidem quantos contatos você consegue.","tag":"MOVIMENTO"},{"title":"Use os aliados para formar elos","unit":6,"text":"Trace a rota através de um aliado antes de chegar ao rival. O aliado ativa sua assistência e ataca ou prepara um efeito. Cada aliado participa no máximo uma vez por disparo.","tip":"A prévia da mira indica quantos aliados estão na rota. Os efeitos dependem da unidade que você escolheu.","tag":"COMBOS"},{"title":"Gaste energia do capitão","unit":9,"text":"Você começa com 5 de energia. Depois recebe +2 no início de cada turno seu, até 10. Antes do disparo, use uma habilidade do capitão: Cura custa 2 e recupera até 20 PV; Sobrecarga custa 2 e soma 8 ao primeiro impacto.","tip":"Vetor (2), Circuito (3), Parede (3) e Protocolo (5) mostram o custo no botão. Só uma habilidade do capitão por turno.","tag":"CAPITÃO"},{"title":"Ative o especial de cada unidade","unit":7,"text":"O botão de especial muda conforme a unidade ativa. Ele pode atravessar, marcar, empurrar, curar ou atingir outros alvos, de acordo com a ficha. O especial recarrega após três turnos próprios completos.","tip":"O especial da unidade é separado da habilidade do capitão; use os dois no mesmo turno se ambos estiverem disponíveis.","tag":"PODERES"},{"title":"Entenda dano, escudos e combos","unit":10,"text":"Escudos absorvem dano antes da vida. Eventos de dano na mesma jogada elevam o multiplicador em 10%, até +40%. O V7 limita o dano por disparo a 70 por unidade e 45 por capitão; o Minotauro de Ferro pode chegar a 70 com os dois impactos.","tip":"Os efeitos e números são valores de teste desta versão; confira os números flutuantes e o registro de jogadas.","tag":"DANO"},{"title":"Agora pratique na arena","unit":13,"text":"O treino abre uma partida contra a IA no modo Explorador, usando este mesmo campo, as mesmas unidades e a física do V7. Cumpra os quatro desafios no quadro de estado durante a partida.","tip":"Arraste para mirar, tente um combo, use uma habilidade do capitão e depois um especial.","tag":"PRÁTICA"}];
   let lessonIndex=0;
   function renderLesson(){
     const d=lessons[lessonIndex];$('lessonCount').textContent=`LIÇÃO ${String(lessonIndex+1).padStart(2,'0')} / ${String(lessons.length).padStart(2,'0')}`;
@@ -2748,7 +2853,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   document.querySelectorAll('input[name="testArenaTeam"]').forEach(input=>input.onchange=()=>updateTestArenaUI());
   $('selectionTab').onclick=()=>switchInitialTab(false);$('tutorialTab').onclick=()=>switchInitialTab(true);
   refreshPicker();$('specialBtn').onclick=()=>{if(!humanTurn())return;const a=E.active(game);if(a?.type===12){if(anchorTargeting){cancelAim();return;}if(a.cooldown>0)return;cancelAim(false);anchorTargeting=true;anchorAim=null;toast('Escolha o núcleo do vórtice no tabuleiro.');updateHUD();return;}E.useSkill(game,'special');updateHUD();};
-  document.querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>{if(humanTurn()){cancelAim(false);if(!E.useSkill(game,b.dataset.extra))toast('Energia insuficiente ou habilidade já usada.');consumeEvents();updateHUD();}});
+  document.querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>{if(humanTurn()){cancelAim(false);if(b.dataset.extra==='ressalto'&&game.ressalto)return;if(!E.useSkill(game,b.dataset.extra))toast('Energia insuficiente ou habilidade já usada.');consumeEvents();updateHUD();}});
   portraitAtlas.onload=()=>{buildRosters();refreshPicker();drawPortrait($('storyUnitPortrait'),3,220);renderLesson();renderTutorialMonsterCards();};
   {let pend=creatureArt.filter(Boolean).length;const done=()=>{if(--pend>0)return;buildRosters();refreshPicker();drawPortrait($('storyUnitPortrait'),3,220);renderLesson();renderTutorialMonsterCards();$('helpMonsters').replaceChildren();buildHelp();};for(const im of creatureArt)if(im){if(im.complete&&im.naturalWidth)done();else{im.onload=done;im.onerror=done;}}}
   buildRosters();buildHelp();buildPhysicsRoster();updateSound();updateHUD();renderLesson();renderStory();renderTutorialMonsterCards();$('modeSelectOverlay').hidden=false;$('openingOverlay').hidden=true;$('welcomeOverlay').hidden=true;if(portraitAtlas.complete)drawPortrait($('storyUnitPortrait'),3,220);requestAnimationFrame(frame);
