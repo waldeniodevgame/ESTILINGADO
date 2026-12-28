@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10151b">
-  <title>Legiões das Armadilhas — TESTE LULA 26</title>
+  <title>ESTILINGADO</title>
   <style>
     :root{color-scheme:dark;--bg:#0b1218;--panel:#131e28;--line:#385062;--text:#f5fbff;--muted:#afc2d1;--cyan:#20f4cf;--pink:#ff4fa3;--gold:#ffd34d;--radius:18px}
     *{box-sizing:border-box} [hidden]{display:none!important}
@@ -216,7 +216,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
 <body>
 <main class="app">
   <header class="topbar">
-    <div class="brand"><div class="brand-symbol" aria-hidden="true"></div><div><strong>ELO ARENA</strong><small>Duelo de ricochetes</small></div></div>
+    <div class="brand"><div class="brand-symbol" aria-hidden="true"></div><div><strong>ESTILINGADO</strong><small>Duelo de ricochetes</small></div></div>
     <div class="top-tools"><span class="edition">TESTE LULA 26</span>
       <button class="icon-btn" id="soundBtn" aria-label="Ativar som" title="Som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path id="soundWaves" d="m16 9 5 6m0-6-5 6"/></svg></button>
       <button class="icon-btn" id="pauseBtn" aria-label="Pausar partida" title="Pausar (P)" disabled><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
@@ -345,7 +345,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
       <section class="panel hint-panel"><div class="hint"><span class="hint-icon">✧</span><div><strong>O contato depende do monstro.</strong>Confira a ficha e a habilidade selecionadas: alguns ativam combos, outros têm efeitos próprios.</div></div></section>
     </aside>
   </div>
-  <footer class="bottom"><span>ELO ARENA · Criaturas e arte originais · HTML5 offline</span><span>Regras e valores provisórios para teste</span></footer>
+  <footer class="bottom"><span>ESTILINGADO · Criaturas e arte originais · HTML5 offline</span><span>Regras e valores provisórios para teste</span></footer>
 </main>
 <dialog id="helpDialog"><div class="dialog-top"><h2>Como jogar</h2><button id="closeHelp" class="close-btn">×</button></div><p>Arena ampliada, deslizamento gradual e impulso nos inimigos. Escolha quatro robôs sem custo. Arraste a unidade destacada para trás e solte. Toque aliados para ativar assistências; empurre inimigos contra os trechos vermelhos das paredes.</p><p>Comandante: uma habilidade por turno, conforme energia. Energia inicial 3, +2 por turno próprio, máximo 6. Especial da unidade: opcional antes do tiro; recarga de três turnos próprios completos.</p><p>Combos aumentam o dano em 10% por evento até 40%. Limite por tiro: 70 por unidade, 45 no comandante. Morte de unidade: −20 no comandante. Vitória: eliminar o esquadrão ou o comandante.</p><p>As duplas Ogro Bombardeiro/Duende Sabotador, Mago Carmesim/Mímico Faminto, Druida Espinheiro/Minotauro de Ferro, Ladrão Fantasma/Goblin Estilingue e Arqueiro Esqueleto/Olho Tirano dão +10% no impacto, total máximo +15%.</p><div id="helpMonsters" class="help-grid"></div><p>Níveis são salvos neste navegador; atributos permanecem equalizados. As melhorias por nível serão calibradas após este teste.</p></dialog>
 <dialog id="monsterDialog" class="monster-dialog"><div class="dialog-top"><h2 id="monsterTitle">Ogro Bombardeiro</h2><button class="close-btn" id="closeMonster" aria-label="Fechar criatura">×</button></div><canvas id="monsterLarge" width="240" height="240"></canvas><div class="eyebrow" id="monsterSkill">Explosão</div><p id="monsterDescription"></p><div class="monster-facts"><span>Vida <b id="monsterMaxHP">78</b></span><span>Ataque <b id="monsterAttack">22</b></span></div><p class="help-footer">O monstro da vez é escolhido pelo rodízio.</p></dialog>
@@ -1689,6 +1689,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     $("tutorialSelectOverlay").hidden=false;showTutorialRoster();$("tutorialSelectionBack").focus({preventScroll:true});
   }
   function closeTutorialSelector(){
+    if(voltarParaIlha())return;
     $("tutorialSelectOverlay").hidden=true;$("modeSelectOverlay").hidden=false;
     $("tutorialRosterPage").hidden=false;$("tutorialCharacterPage").hidden=true;
     $("tutorialSelectOverlay").setAttribute("aria-labelledby","tutorialSelectTitle");$("modeTrainBtn").focus({preventScroll:true});
@@ -2391,13 +2392,13 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     else if(event.key==='2'){if(humanSkill('focus'))event.preventDefault();}
   });
   $('startBtn').addEventListener('click',()=>startGame());$('againBtn').addEventListener('click',()=>startGame({mode:game.mode,difficulty:game.difficulty}));
-  $('menuBtn').addEventListener('click',showMenu);$('restartBtn').addEventListener('click',askRestart);$('pauseRestartBtn').addEventListener('click',askRestart);
+  $('menuBtn').addEventListener('click',()=>{if(!voltarParaIlha())showMenu();});$('restartBtn').addEventListener('click',askRestart);$('pauseRestartBtn').addEventListener('click',askRestart);
   $('pauseBtn').addEventListener('click',()=>togglePause());$('resumeBtn').addEventListener('click',()=>togglePause(false));
   $('helpBtn').addEventListener('click',openHelp);$('guideBtn').addEventListener('click',openHelp);$('pauseHelpBtn').addEventListener('click',openHelp);
   $('healBtn').addEventListener('click',()=>humanSkill('heal'));$('focusBtn').addEventListener('click',()=>humanSkill('focus'));$('cancelBtn').addEventListener('click',()=>cancelAim());
   $('closeHelp').addEventListener('click',()=>$('helpDialog').close());$('closeMonster').addEventListener('click',()=>$('monsterDialog').close());
   $('closeRestart').addEventListener('click',()=>$('restartDialog').close());$('keepPlaying').addEventListener('click',()=>$('restartDialog').close());
-  $('confirmRestart').addEventListener('click',()=>{$('restartDialog').close();showMenu();});
+  $('confirmRestart').addEventListener('click',()=>{$('restartDialog').close();showMenu();abrirModoDaIlha();});
   for(const modal of modals)modal.addEventListener('close',()=>{accumulator=0;updateHUD();});
   $('modeSelect').addEventListener('change',()=>{$('difficultySelect').disabled=$('modeSelect').value==='local';game.mode=$('modeSelect').value;updateHUD();});
   $('difficultySelect').addEventListener('change',()=>{game.difficulty=$('difficultySelect').value;updateHUD();});
@@ -2701,6 +2702,14 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
     $('lessonPrev').disabled=lessonIndex===0;$('lessonNext').textContent=lessonIndex===lessons.length-1?'REVER INÍCIO ↺':'PRÓXIMA LIÇÃO →';
   }
   function switchInitialTab(tutorial){$('teamPicker').hidden=tutorial;$('initialTutorial').hidden=!tutorial;$('selectionTab').setAttribute('aria-selected',String(!tutorial));$('tutorialTab').setAttribute('aria-selected',String(tutorial));document.querySelector('.selection-footer').hidden=tutorial;if(tutorial)renderLesson();}
+  /* Menu inicial (index.html): #jogar, #dupla e #treino entram direto no modo. Sem isso, vale a tela "Escolha como jogar". */
+  const modoDaIlha=['#jogar','#dupla','#treino'].includes(location.hash)?location.hash.slice(1):'';
+  function voltarParaIlha(){if(!modoDaIlha)return false;location.href='../index.html';return true;}
+  function abrirModoDaIlha(){
+    if(!modoDaIlha)return;
+    if(modoDaIlha==='treino'){openTutorialSelector();return;}
+    $('modeSelect').value=modoDaIlha==='dupla'?'local':'ai';$('modeSelect').dispatchEvent(new Event('change'));openSetup(false);
+  }
   function openSetup(showTutorial){tutorialProgress.introSeen=true;writeGuideProgress();$('modeSelectOverlay').hidden=true;$('openingOverlay').hidden=true;$('welcomeOverlay').hidden=false;switchInitialTab(showTutorial);if(showTutorial)$('tutorialTab').focus({preventScroll:true});else $('selectionTab').focus({preventScroll:true});}
   const storySlides=[{"kicker":"CAPÍTULO 1 · BOAS-VINDAS","title":"Bem-vindo, Invocador!","text":"Estelle vai acompanhar seu primeiro combate. Vamos conhecer as criaturas, aprender a mirar e ver como um aliado transforma um disparo em combo.","note":"O guia mantém cada regra em uma etapa curta e repetível.","art":"guide"},{"kicker":"CAPÍTULO 2 · PERSONAGEM","title":"Este é o Minotauro de Ferro.","text":"Minotauro de Ferro tem um golpe próprio em dois tempos: colisão forte, pausa e martelada. Ao atravessar um aliado, também ativa o combo daquela criatura; o alvo do golpe fica parado.","note":"Os dois impactos ficam separados para você enxergar o peso e a reação do martelo.","art":"unit","unit":3,"role":"Colisão forte · martelada atrasada"},{"kicker":"CAPÍTULO 3 · MOVIMENTO","title":"Puxe para mirar. Solte para lançar.","text":"Arraste a criatura para trás, na direção oposta ao alvo. A linha pontilhada marca o caminho. Minotauro de Ferro ativa o combo da aliada ao passar por ela e para somente ao alcançar o bot.","note":"No impacto, a imagem segura por um instante e aproxima a câmera; depois vem a segunda pancada.","art":"unit","unit":3,"role":"Arrasto · trajetória · dois impactos"},{"kicker":"CAPÍTULO 4 · MAGO CARMESIM","title":"Atravesse Mago Carmesim para descarregar raios.","text":"Mago Carmesim é o aliado de combo. Quando outro monstro cruza sua posição, ela dispara raios contra inimigos aleatórios: no primeiro elo são 2 raios de 15; no segundo, 3 de 20; no terceiro elo do último monstro da rotação, 5 de 30.","note":"No treino, Ladrão Fantasma atravessa o Mago Carmesim; bots separados deixam visível cada alvo e cada dano.","art":"combo","launch":4,"support":1,"target":2,"launchRole":"monstro lançado","supportRole":"aliada · raios aleatórios","targetRole":"bots inimigos"},{"kicker":"CAPÍTULO 5 · TREINO EM ETAPAS","title":"Vamos testar cada elo com bots.","text":"A primeira arena mostra o Minotauro de Ferro e seus dois impactos. Depois, três práticas isoladas ensinam o primeiro, o segundo e o terceiro elo do Mago Carmesim. A terceira usa o último monstro da rotação para ativar o combo 3×.","note":"Cada explicação pode ser pulada, repetida ou avançada. O tutorial permanece aberto para você testar tudo de novo.","art":"combo","launch":4,"support":1,"target":2,"launchRole":"1º / 2º / último","supportRole":"Mago Carmesim · habilidade","targetRole":"bots de treino"}];
   let storyIndex=0;
@@ -2751,7 +2760,7 @@ body.test-arena-active .side-left{display:block!important;position:sticky!import
   document.querySelectorAll('[data-extra]').forEach(b=>b.onclick=()=>{if(humanTurn()){cancelAim(false);if(!E.useSkill(game,b.dataset.extra))toast('Energia insuficiente ou habilidade já usada.');consumeEvents();updateHUD();}});
   portraitAtlas.onload=()=>{buildRosters();refreshPicker();drawPortrait($('storyUnitPortrait'),3,220);renderLesson();renderTutorialMonsterCards();};
   {let pend=creatureArt.filter(Boolean).length;const done=()=>{if(--pend>0)return;buildRosters();refreshPicker();drawPortrait($('storyUnitPortrait'),3,220);renderLesson();renderTutorialMonsterCards();$('helpMonsters').replaceChildren();buildHelp();};for(const im of creatureArt)if(im){if(im.complete&&im.naturalWidth)done();else{im.onload=done;im.onerror=done;}}}
-  buildRosters();buildHelp();buildPhysicsRoster();updateSound();updateHUD();renderLesson();renderStory();renderTutorialMonsterCards();$('modeSelectOverlay').hidden=false;$('openingOverlay').hidden=true;$('welcomeOverlay').hidden=true;if(portraitAtlas.complete)drawPortrait($('storyUnitPortrait'),3,220);requestAnimationFrame(frame);
+  buildRosters();buildHelp();buildPhysicsRoster();updateSound();updateHUD();renderLesson();renderStory();renderTutorialMonsterCards();$('modeSelectOverlay').hidden=false;$('openingOverlay').hidden=true;$('welcomeOverlay').hidden=true;if(portraitAtlas.complete)drawPortrait($('storyUnitPortrait'),3,220);abrirModoDaIlha();requestAnimationFrame(frame);
 })();
 
 </script>

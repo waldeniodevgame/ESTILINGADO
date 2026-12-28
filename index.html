@@ -3,56 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a1030">
-<title>ESTILINGADO — Início</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%94%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/css/portal.css">
-<!-- Estilo mínimo embutido: a página continua legível mesmo se o CSS externo falhar ao carregar. -->
-<style>body{margin:0;background:#0a1030;color:#f8f7ff;font:16px/1.4 system-ui,sans-serif}a{color:inherit;text-decoration:none}.play{display:block;text-align:center;margin:24px auto;padding:20px;max-width:340px;border-radius:999px;background:#ff9d16;color:#2a1400;font-weight:900}</style>
+<meta name="theme-color" content="#8fdce6">
+<title>Estilingado</title>
+<link rel="icon" href="assets/img/criaturas/05-goblin-estilingue.webp">
+<link rel="preload" href="assets/fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Chango;src:url(assets/fonts/chango-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";font-weight:600;src:url(assets/fonts/baloo-2-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(assets/fonts/baloo-2-latin-800-normal.woff2) format("woff2");font-display:swap}
+:root{--tinta:#17324a;--mar:#35b4c9;--ouro:#ffc93c;--painel:184px}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:linear-gradient(#8fdce6 0 110px,#5fc8d8 110px 128px,var(--mar) 128px);color:var(--tinta);font:600 17px/1.25 "Baloo 2",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;border-radius:14px}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,620px);margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px 4px}
+h1{margin:0;font:400 clamp(25px,8.2vw,40px)/1 Chango,system-ui,sans-serif}
+.icone{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border:4px solid var(--tinta);border-radius:14px;background:#fff}
+
+/* Tudo na ilha usa a unidade --u: 1/390 da largura dela. Assim o desenho inteiro cresce e encolhe junto. */
+main{display:grid;place-items:center;overflow:hidden}
+.ilha{position:relative;container-type:inline-size;width:min(100vw,620px,(100dvh - 72px - var(--painel))*.7);aspect-ratio:390/556;transition:transform .35s ease-in,opacity .35s ease-in}
+.ilha>*{--u:calc(100cqw/390);position:absolute}
+.ilha .t{stroke:var(--tinta);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.terra{inset:0;width:100%;height:100%;overflow:visible}
+.lugar{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));padding:0;border:0;background:none;transform-origin:50% 90%;transition:transform .2s}
+.lugar svg{display:block;width:100%;height:100%;overflow:visible}
+.lugar[aria-pressed=true]{transform:scale(1.09)}
+.lugar span{position:absolute;left:50%;top:calc(var(--ly)*var(--u));transform:translateX(-50%);padding:.12em .7em;border-radius:.6em;background:var(--tinta);color:#fff;font-weight:800;font-size:calc(17*var(--u));line-height:1.2;white-space:nowrap}
+.principal span{background:#c22a1f;font-size:calc(26*var(--u))}
+.obra span{background:#5b6470}
+.vivo{left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));pointer-events:none;transition:left .6s ease-in-out,top .6s ease-in-out}
+.vivo img{display:block;width:100%;aspect-ratio:1;animation:pulo 1.8s ease-in-out var(--d,0s) infinite}
+.vivo.vira{transform:scaleX(-1)}
+@keyframes pulo{50%{transform:translateY(-7%)}}
+.entrando .ilha{transform:scale(2.4);opacity:0}
+
+.painel{width:min(100%,620px);min-height:var(--painel);margin:auto;padding:14px 20px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;border-top:5px solid var(--tinta);border-radius:26px 26px 0 0}
+h2{margin:0;font-size:25px;font-weight:800;line-height:1.1}
+.painel p{margin:4px 0 0}
+.acao{display:grid;place-items:center;width:100%;height:60px;border:4px solid var(--tinta);border-radius:16px;background:var(--ouro);font-size:25px;font-weight:800;line-height:1;text-decoration:none}
+.acao:active{transform:translateY(3px)}
+.acao:disabled{background:#e3e6ea;color:#4d5763;cursor:default;transform:none}
+[hidden]{display:none!important}
+
+@media (min-width:640px) and (orientation:portrait){.painel{border:5px solid var(--tinta);border-radius:26px;margin-bottom:16px}:root{--painel:204px}}
+/* Celular deitado e computador: ilha à esquerda, título e painel à direita. */
+@media (orientation:landscape){
+  body{grid-template:minmax(0,1fr) auto minmax(0,1.2fr)/auto minmax(0,440px);justify-content:center;column-gap:clamp(12px,4vw,56px);padding:0 max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));background:var(--mar)}
+  main{grid-row:1/4}
+  header{grid-area:1/2;align-self:end;width:100%;margin:0;padding:8px 0}
+  h1{font-size:clamp(22px,4vw,40px)}
+  .ilha{width:min(50vw,(100dvh - 16px)*.7)}
+  .painel{grid-area:2/2;width:100%;margin:0;border:5px solid var(--tinta);border-radius:26px;padding:14px 20px 18px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-<main class="app">
+<header>
+  <button class="icone" id="perfil" type="button" aria-label="Perfil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c1-4.500 4-6.500 8-6.500s7 2 8 6.500"/></svg></button>
+  <h1>Estilingado</h1>
+  <button class="icone" id="ajustes" type="button" aria-label="Ajustes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="1.8"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/></svg></button>
+</header>
 
-  <header class="topbar">
-    <a class="iconbtn" href="telas/perfil/index.html" aria-label="Abrir perfil">👤</a>
-    <span class="title-small">Arena</span>
-    <a class="iconbtn" href="telas/perfil/index.html" aria-label="Abrir configurações">⚙</a>
-  </header>
-
-  <section class="hero" aria-label="Entrada para a arena">
-    <img class="hero-bg" src="assets/img/portal/arena.svg" alt="" fetchpriority="high">
-    <h1 class="brand">ESTILINGADO</h1>
-    <p class="tagline">ARREMESSO • PRECISÃO • ESTRATÉGIA</p>
-
-    <a class="play" href="TESTgordon/BATALHA_CENTRALIZADA.html" data-modo="jogo">
-      <span class="glyph" aria-hidden="true">▶</span>
-      <span>JOGAR AGORA</span>
-    </a>
-  </section>
-
-  <nav class="modes" aria-label="Outros modos de jogo">
-    <a class="mode training" href="TESTgordon/BATALHA_CENTRALIZADA.html" data-modo="treino">
-      <span class="glyph" aria-hidden="true">◎</span>
-      <div><strong>Arena de Treino</strong><br><small>Pratique sem pressão</small></div>
-    </a>
-  </nav>
-
-  <h2 class="section-title">Em breve</h2>
-  <section class="soon" aria-label="Recursos em planejamento">
-    <a class="soon-item" href="telas/eventos/index.html"><span class="glyph" aria-hidden="true">📅</span><span>Eventos<em>Planejamento</em></span></a>
-    <a class="soon-item" href="telas/ranking/index.html"><span class="glyph" aria-hidden="true">🏆</span><span>Ranking<em>Planejamento</em></span></a>
-    <a class="soon-item" href="telas/cla/index.html"><span class="glyph" aria-hidden="true">♟</span><span>Clã<em>Planejamento</em></span></a>
-    <a class="soon-item" href="telas/loja/index.html"><span class="glyph" aria-hidden="true">🛒</span><span>Loja<em>Planejamento</em></span></a>
-  </section>
-
+<main>
+  <div class="ilha">
+    <svg class="terra" viewBox="0 104 390 556" aria-hidden="true">
+      <path d="M24 214c28-64 114-88 190-76s148 34 158 110c6 48-12 90-6 150 8 78 12 150-50 206-52 46-176 48-240 4-66-46-60-128-54-204 6-68-22-132 2-190z" fill="#1f8fa6"/>
+      <path d="M24 200c28-64 114-88 190-76s148 34 158 110c6 48-12 90-6 150 8 78 12 150-50 206-52 46-176 48-240 4-66-46-60-128-54-204 6-68-22-132 2-190z" fill="#f2d58c"/>
+      <path d="M40 206c26-54 104-74 174-64s132 32 142 98c6 42-12 86-6 144 8 72 10 138-46 190-46 40-160 42-218 2-58-42-52-114-46-186 6-66-22-134 0-184z" fill="#7cc35a"/>
+      <path d="M194 410c-6 40-70 40-96 80M194 410c10 40 60 44 92 84M194 230c0-30 4-40 6-60M150 250c-30-6-50-10-70-34M240 250c30 0 50-6 72-30" stroke="#f2d58c" stroke-width="20" stroke-linecap="round" fill="none"/>
+      <path d="M44 344l16-38 16 38zM328 356l14-34 14 34zM56 470l12-28 12 28zM300 330l12-28 12 28z" fill="#3f8f4a" stroke="#17324a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M20 646c14-8 26-8 40 0M320 650c14-8 26-8 40 0" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </svg>
+      <button class="lugar obra" id="ranking" type="button" aria-pressed="false" aria-label="Ranking, em breve" style="--x:54;--y:30;--w:84;--h:96">
+        <svg viewBox="0 0 84 96" aria-hidden="true">
+          <path d="M12 76V34h60v42z" fill="#d9c7a0" class="t"></path><path d="M6 78V18M78 78V18M2 30h80M2 54h80" class="t" fill="none"></path><path d="M12 34L72 76" class="t"></path>
+        </svg>
+        <span style="--ly:80">Ranking</span>
+      </button>
+      <button class="lugar obra" id="cla" type="button" aria-pressed="false" aria-label="Clã, em breve" style="--x:157;--y:14;--w:76;--h:96">
+        <svg viewBox="0 0 76 96" aria-hidden="true">
+          <path d="M12 76V34h52v42z" fill="#d9c7a0" class="t"></path><path d="M6 78V18M70 78V18M2 30h72M2 54h72" class="t" fill="none"></path><path d="M12 34L64 76" class="t"></path>
+        </svg>
+        <span style="--ly:80">Clã</span>
+      </button>
+      <button class="lugar obra" id="loja" type="button" aria-pressed="false" aria-label="Loja, em breve" style="--x:252;--y:30;--w:84;--h:96">
+        <svg viewBox="0 0 84 96" aria-hidden="true">
+          <path d="M12 76V34h60v42z" fill="#d9c7a0" class="t"></path><path d="M6 78V18M78 78V18M2 30h80M2 54h80" class="t" fill="none"></path><path d="M12 34L72 76" class="t"></path>
+        </svg>
+        <span style="--ly:80">Loja</span>
+      </button>
+      <button class="lugar principal" id="arena" type="button" aria-pressed="true" style="--x:75;--y:148;--w:240;--h:216">
+        <svg viewBox="0 0 240 216" aria-hidden="true">
+          <path d="M10 70v66c0 34 50 54 110 54s110-20 110-54V70z" fill="#e2b571" class="t"></path>
+<path d="M120 124c60 0 110-20 110-54v66c0 34-50 54-110 54z" fill="#c48f4e"></path>
+<ellipse cx="120" cy="70" rx="110" ry="46" fill="#f4d79a" class="t"></ellipse><ellipse cx="120" cy="73" rx="82" ry="31" fill="#b9743f" class="t"></ellipse><path d="M42 82c14 14 44 22 78 22s64-8 78-22c-12-10-42-18-78-18s-66 8-78 18z" fill="#eec27a"></path>
+<path d="M98 190v-34c0-30 44-30 44 0v34z" fill="#17324a" class="t"></path><path d="M30 164v-20c0-16 24-10 24 4v24M186 172v-24c0-14 24-20 24-4v20" fill="#7a4a2c" class="t"></path>
+<path d="M24 58V8M24 10c18-6 24 8 40 2v24c-16 6-22-8-40-2z" fill="#e8402f" class="t"></path><path d="M216 58V8M216 10c-18-6-24 8-40 2v24c16 6 22-8 40-2z" fill="#e8402f" class="t"></path>
+        </svg>
+        <span style="--ly:184">Arena</span>
+      </button>
+      <button class="lugar " id="treino" type="button" aria-pressed="false" style="--x:42;--y:366;--w:118;--h:146">
+        <svg viewBox="0 0 118 146" aria-hidden="true">
+          <path d="M30 112L52 60M88 112L66 60" class="t" fill="none"></path><circle cx="59" cy="50" r="42" fill="#fff" class="t"></circle><circle cx="59" cy="50" r="28" fill="#e8402f"></circle><circle cx="59" cy="50" r="14" fill="#fff"></circle><path d="M59 50l44-34M94 12l10 3-1 11" class="t" fill="none"></path>
+        </svg>
+        <span style="--ly:116">Treino</span>
+      </button>
+      <button class="lugar " id="taverna" type="button" aria-pressed="false" aria-label="Taverna, 2 jogadores" style="--x:234;--y:366;--w:120;--h:146">
+        <svg viewBox="0 0 120 146" aria-hidden="true">
+          <path d="M14 58h92v56H14z" fill="#f4d79a" class="t"></path><path d="M4 60L30 16h60l26 44z" fill="#2f6fc4" class="t"></path><path d="M46 114V86c0-18 28-18 28 0v28z" fill="#7a4a2c" class="t"></path><path d="M22 74h16v14H22zM82 74h16v14H82z" fill="#ffd23f" class="t"></path><path d="M78 16V2h12v14" fill="#c48f4e" class="t"></path>
+        </svg>
+        <span style="--ly:116">Taverna</span>
+      </button>
+    <div class="vivo" style="--x:8;--y:244;--w:92;--d:-.6s"><img src="assets/img/criaturas/00-ogro-bombardeiro.webp" alt=""></div>
+    <div class="vivo" style="--x:296;--y:258;--w:88;--d:-1.2s"><img src="assets/img/criaturas/14-arqueira-da-lua.webp" alt=""></div>
+    <div class="vivo" id="goblin" style="--x:153;--y:392;--w:84"><img src="assets/img/criaturas/05-goblin-estilingue.webp" alt=""></div>
+  </div>
 </main>
 
-<nav class="bottom" aria-label="Barra inferior">
-  <a aria-current="page" href="index.html"><span class="glyph" aria-hidden="true">⌂</span>Início</a>
-  <a href="telas/eventos/index.html"><span class="glyph" aria-hidden="true">📅</span>Eventos</a>
-  <a href="telas/ranking/index.html"><span class="glyph" aria-hidden="true">🏆</span>Ranking</a>
-  <a href="telas/cla/index.html"><span class="glyph" aria-hidden="true">♟</span>Clã</a>
-  <a href="telas/loja/index.html"><span class="glyph" aria-hidden="true">🛒</span>Loja</a>
-</nav>
+<section class="painel" aria-live="polite">
+  <div><h2 id="titulo">Arena</h2><p id="texto">Monte sua equipe e lute contra a IA.</p></div>
+  <a class="acao" id="entrar" href="TESTgordon/BATALHA_CENTRALIZADA.html#jogar">Jogar</a>
+  <button class="acao" id="botao" type="button" hidden></button>
+</section>
+
+<script>
+(() => {
+  'use strict';
+  const JOGO = 'TESTgordon/BATALHA_CENTRALIZADA.html';
+  const OBRAS = 'Esta parte da ilha está em obras.';
+  /* goblin: onde ele para, na mesma escala da ilha (390 de largura). */
+  const LUGARES = {
+    arena:   { titulo: 'Arena', texto: 'Monte sua equipe e lute contra a IA.', botao: 'Jogar', destino: JOGO + '#jogar', goblin: [153, 392] },
+    treino:  { titulo: 'Campo de treino', texto: 'Aprenda o golpe de cada criatura.', botao: 'Treinar', destino: JOGO + '#treino', goblin: [126, 424] },
+    taverna: { titulo: 'Taverna', texto: 'Dois jogadores no mesmo aparelho.', botao: 'Jogar em dupla', destino: JOGO + '#dupla', goblin: [178, 424] },
+    ranking: { titulo: 'Ranking', texto: OBRAS, botao: 'Em breve', goblin: [122, 122] },
+    cla:     { titulo: 'Clã', texto: OBRAS, botao: 'Em breve', goblin: [153, 122] },
+    loja:    { titulo: 'Loja', texto: OBRAS, botao: 'Em breve', goblin: [184, 122] },
+    perfil:  { titulo: 'Perfil', texto: 'Seus dados de jogador.', botao: 'Abrir perfil', destino: 'telas/perfil/index.html' },
+    ajustes: { titulo: 'Ajustes', texto: 'O som vale para as batalhas.' }
+  };
+  const $ = id => document.getElementById(id);
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  let atual = 'arena', goblinX = 153;
+
+  /* 'elo-sound' é a chave que a batalha já usa; trocar o nome apagaria a escolha do jogador. */
+  const somLigado = () => { try { return localStorage.getItem('elo-sound') === 'true'; } catch (_) { return false; } };
+  const trocarSom = () => { try { localStorage.setItem('elo-sound', String(!somLigado())); } catch (_) {} };
+
+  function escolher(id) {
+    const lugar = LUGARES[id];
+    atual = id;
+    for (const b of document.querySelectorAll('.lugar')) b.setAttribute('aria-pressed', String(b.id === id));
+    $('titulo').textContent = lugar.titulo;
+    $('texto').textContent = lugar.texto;
+    $('entrar').hidden = !lugar.destino;
+    $('botao').hidden = !!lugar.destino;
+    if (lugar.destino) { $('entrar').href = lugar.destino; $('entrar').textContent = lugar.botao; }
+    else { $('botao').disabled = id !== 'ajustes'; $('botao').textContent = id === 'ajustes' ? (somLigado() ? 'Desligar som' : 'Ligar som') : lugar.botao; }
+    if (lugar.goblin) {
+      const [x, y] = lugar.goblin, g = $('goblin');
+      if (x !== goblinX) g.classList.toggle('vira', x < goblinX);
+      goblinX = x;
+      g.style.setProperty('--x', x);
+      g.style.setProperty('--y', y);
+    }
+  }
+
+  /* Tocar de novo no lugar escolhido entra direto. */
+  for (const id of Object.keys(LUGARES)) $(id).addEventListener('click', () => {
+    if (id === atual && LUGARES[id].goblin && LUGARES[id].destino) $('entrar').click(); else escolher(id);
+  });
+  $('botao').addEventListener('click', () => { trocarSom(); escolher('ajustes'); });
+  $('entrar').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || calmo.matches || !LUGARES[atual].goblin) return;
+    e.preventDefault();
+    const c = $(atual), ilha = c.parentElement, destino = $('entrar').href;
+    ilha.style.transformOrigin = (c.offsetLeft + c.offsetWidth / 2) + 'px ' + (c.offsetTop + c.offsetHeight / 2) + 'px';
+    document.body.classList.add('entrando');
+    setTimeout(() => { location.href = destino; }, 350);
+  });
+  /* Voltar pelo botão do aparelho pode devolver a página congelada no meio da entrada. */
+  addEventListener('pageshow', () => document.body.classList.remove('entrando'));
+  /* Mesma vibração leve de toque que a batalha usa. */
+  addEventListener('pointerdown', () => { try { navigator.vibrate?.(35); } catch (_) {} }, { passive: true });
+})();
+</script>
 </body>
 </html>

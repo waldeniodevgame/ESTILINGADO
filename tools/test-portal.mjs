@@ -17,9 +17,14 @@ for(const page of pages){
 }
 const home=readFileSync(path.join(root,"index.html"),"utf8");
 if(!home.includes("<style>"))errors.push("Sem CSS crítico embutido na home");
-for(const name of ["arena","loja","passe","cla","ranking"]){
- if(!home.includes("assets/img/portal/"+name+".svg"))errors.push("Ilustração não conectada: "+name);
+for(const id of ["arena","treino","taverna","ranking","cla","loja"]){
+ if(!home.includes('id="'+id+'"'))errors.push("Lugar ausente na ilha: "+id);
 }
+const jogo=readFileSync(path.join(root,"TESTgordon/BATALHA_CENTRALIZADA.html"),"utf8");
+for(const modo of ["#jogar","#treino","#dupla"]){
+ if(!home.includes("'"+modo+"'")||!jogo.includes("'"+modo+"'"))errors.push("Modo não ligado entre menu e batalha: "+modo);
+}
+for(const [nome,html] of [["index.html",home],["BATALHA_CENTRALIZADA.html",jogo]])if(/elo arena/i.test(html))errors.push("Nome antigo em "+nome);
 console.log(`ESTILINGADO: ${pages.length} páginas, ${links} referências verificadas; falhas: ${errors.length}`);
 for(const e of errors)console.error("FALHA:",e);
 if(errors.length)process.exitCode=1;
