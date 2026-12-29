@@ -15,6 +15,14 @@
 - Diagnóstico visual de impacto.
 - HP por unidade e eliminação em 0 HP.
 
+## Menu inicial: Masmorra (29/12/2026)
+- `index.html` virou um menu de masmorra: perfil, ajustes, seis monstros que se revezam em três cenários, Jogar, Treino e Dupla; Exército e Clã aparecem como "em breve".
+- Cada botão entra direto no modo, por `BATALHA_CENTRALIZADA.html#jogar`, `#treino` e `#dupla`. Sem isso no endereço, a tela "Escolha como jogar" continua valendo.
+- Ajustes liga e desliga o som das batalhas.
+- "ELO ARENA" trocado por "ESTILINGADO" em todos os arquivos, menos em `TESTgordon/TESTE26gordon.html` (base histórica).
+- Motor, física, IA e regras não mudaram.
+- Pendente: `tools/build-portal-unico.py` ainda espera o portal antigo.
+
 ## V0.4.1 — Hotfix do estilingue
 - Corrigido bug em que soltar o mouse/toque não lançava a unidade.
 - Removida dependência de confirmação separada.

@@ -13,7 +13,7 @@
 <body>
 <main class="app">
   <header class="topbar">
-    <div class="brand"><div class="brand-symbol" aria-hidden="true"></div><div><strong>ELO ARENA</strong><small>Duelo de ricochetes</small></div></div>
+    <div class="brand"><div class="brand-symbol" aria-hidden="true"></div><div><strong>ESTILINGADO</strong><small>Duelo de ricochetes</small></div></div>
     <div class="top-tools"><span class="edition">Protótipo 0.1</span>
       <button class="icon-btn" id="soundBtn" aria-label="Ativar som" title="Som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path id="soundWaves" d="m16 9 5 6m0-6-5 6"/></svg></button>
       <button class="icon-btn" id="pauseBtn" aria-label="Pausar partida" title="Pausar (P)" disabled><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
@@ -106,7 +106,7 @@
       <section class="panel hint-panel"><div class="hint"><span class="hint-icon">✧</span><div><strong>O contato depende do monstro.</strong>Confira a ficha e a habilidade selecionadas: alguns ativam combos, outros têm efeitos próprios.</div></div></section>
     </aside>
   </div>
-  <footer class="bottom"><span>ELO ARENA · Criaturas e arte originais · HTML5 offline</span><span>Regras e valores provisórios para teste</span></footer>
+  <footer class="bottom"><span>ESTILINGADO · Criaturas e arte originais · HTML5 offline</span><span>Regras e valores provisórios para teste</span></footer>
 </main>
 <dialog id="helpDialog"><div class="dialog-top"><h2>Como jogar</h2><button id="closeHelp" class="close-btn">×</button></div><p>Arena ampliada, deslizamento gradual e impulso nos inimigos. Escolha quatro robôs sem custo. Arraste a unidade destacada para trás e solte. Toque aliados para ativar assistências; empurre inimigos contra os trechos vermelhos das paredes.</p><p>Comandante: uma habilidade por turno, conforme energia. Energia inicial 3, +2 por turno próprio, máximo 6. Especial da unidade: opcional antes do tiro; recarga de três turnos próprios completos.</p><p>Combos aumentam o dano em 10% por evento até 40%. Limite por tiro: 70 por unidade, 45 no comandante. Morte de unidade: −20 no comandante. Vitória: eliminar o esquadrão ou o comandante.</p><p>As duplas Fornalha/Ímã, Voltagem/Eco, Glacial/Marcelo, Turbina/Rebatedor e Broca/Prisma dão +10% no impacto, total máximo +15%.</p><div id="helpMonsters" class="help-grid"></div><p>Níveis são salvos neste navegador; atributos permanecem equalizados. As melhorias por nível serão calibradas após este teste.</p></dialog>
 <dialog id="monsterDialog" class="monster-dialog"><div class="dialog-top"><h2 id="monsterTitle">Fornalha</h2><button class="close-btn" id="closeMonster" aria-label="Fechar criatura">×</button></div><canvas id="monsterLarge" width="240" height="240"></canvas><div class="eyebrow" id="monsterSkill">Explosão</div><p id="monsterDescription"></p><div class="monster-facts"><span>Vida <b id="monsterMaxHP">78</b></span><span>Ataque <b id="monsterAttack">22</b></span></div><p class="help-footer">O monstro da vez é escolhido pelo rodízio.</p></dialog>
