@@ -5,7 +5,7 @@ Protótipo HTML5 de arena por turnos com lançamento por arrasto, colisões, com
 ## Começar por aqui
 
 1. Leia [Índice de desenvolvimento](docs/INDICE_DESENVOLVIMENTO.md).
-2. Para testar a build atual, abra [TESTE LULA 26 — Ímã corrigido](builds/TESTE%20LULA%2026%20-%20IM%C3%83%20DANO%20ALIADO%20CORRIGIDO.html) no navegador.
+2. Para jogar a versão publicada, abra [BATALHA_CENTRALIZADA.html](TESTgordon/BATALHA_CENTRALIZADA.html) no navegador ou rode `npm run serve:gordon`.
 3. Para editar atributos de forma modular, siga [CMC_Biblioteca/LEIA_PRIMEIRO.md](CMC_Biblioteca/LEIA_PRIMEIRO.md).
 4. Registre o resultado de cada rodada no [checklist](docs/CHECKLIST_DESENVOLVIMENTO.md).
 
@@ -24,13 +24,30 @@ Protótipo HTML5 de arena por turnos com lançamento por arrasto, colisões, com
 
 ## Build atual de teste
 
-`builds/TESTE LULA 26 - IMÃ DANO ALIADO CORRIGIDO.html` parte da build `TESTE LULA 26 - ARRASTO CORRIGIDO.html`.
+A versão publicada é `TESTgordon/BATALHA_CENTRALIZADA.html`. `TESTgordon/TESTE26gordon.html` é a base histórica e não deve ser editada.
 
-A única alteração desta rodada impede que dano de parede/bumpeamento atinja uma unidade do mesmo time do lançador. A regra é baseada no time, portanto vale para todas as criaturas. O teste manual do Ímã ainda está pendente.
+As builds `TESTE LULA 26 - ARRASTO CORRIGIDO.html` e `TESTE LULA 26 - IMÃ DANO ALIADO CORRIGIDO.html`, em `builds/`, estão **corrompidas**: a partir do byte 393.216 o conteúdo é ilegível, sem script nem fechamento do HTML, e o jogo não inicia. Elas foram mantidas só como registro.
+
+## Testes automáticos
+
+Precisa do Node.js 20 ou mais novo. Na primeira vez:
+
+```
+npm ci
+npx playwright install chromium
+```
+
+Depois, para rodar partidas completas no navegador contra a versão publicada:
+
+```
+npm test
+```
+
+Os testes ficam em `tests/partida/` e cobrem equipe, dano, pausa, vitória, derrota, reinício e progresso salvo (casos R01 a R04 e R06). Eles não substituem o teste em um Android real (R05).
 
 ## Atenção sobre as duas linhas de trabalho
 
-A build em `builds/` é a referência mais recente para testar o jogo. `CMC_Biblioteca/` é a biblioteca editável preservada da linha modular anterior. Não recompile a biblioteca esperando substituir automaticamente a build de teste atual: a consolidação entre as duas linhas é uma tarefa pendente e está registrada no checklist.
+`TESTgordon/BATALHA_CENTRALIZADA.html` é a referência para testar o jogo. `CMC_Biblioteca/` é a biblioteca editável preservada da linha modular anterior. Não recompile a biblioteca esperando substituir automaticamente a versão publicada: a consolidação entre as duas linhas é uma tarefa pendente e está registrada no checklist.
 
 ## Princípios de desenvolvimento
 
