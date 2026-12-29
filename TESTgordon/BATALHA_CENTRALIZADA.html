@@ -389,6 +389,7 @@ dialog.sel .dupla{display:grid;gap:6px}dialog.sel .dupla .btn{font-size:21px}
     <div class="brand"><div class="brand-symbol" aria-hidden="true"></div><div><strong>ESTILINGADO</strong><small>Duelo de ricochetes</small></div></div>
     <div class="top-tools"><span class="edition">TESTE LULA 26</span>
       <button class="icon-btn" id="soundBtn" aria-label="Ativar som" title="Som" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5V4Z"/><path id="soundWaves" d="m16 9 5 6m0-6-5 6"/></svg></button>
+      <button class="icon-btn" id="fxBtn" type="button" aria-label="Desligar visual cinematográfico" title="Visual cinematográfico" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg></button>
       <button class="icon-btn" id="sairBtn" type="button" aria-label="Voltar ao menu" title="Voltar ao menu" disabled><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"/></svg></button><button class="icon-btn" id="pauseBtn" aria-label="Pausar partida" title="Pausar (P)" disabled><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
       <button class="icon-btn" id="fullBtn" aria-label="Tela cheia" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
       <button class="icon-btn" id="helpBtn" aria-label="Como jogar" title="Como jogar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4m0 3.5v.5"/></svg></button>
@@ -1600,6 +1601,79 @@ dialog.sel .dupla{display:grid;gap:6px}dialog.sel .dupla .btn{font-size:21px}
   let seenEvents = game.events.length, effects = [], logs = [], comboBanner = null;
   let accumulator = 0, lastFrame = 0, visualTime = 0, aiToken = 0, aiDelay = 0, aiAim = null;
   let sound = false, audio = null, toastTimer = null, shake = 0;
+  // ===== Visual cinematográfico =====
+  // Ideias do reel de referência adaptadas para a arena 2D vista de cima:
+  // brilho emissivo (bloom), neblina volumétrica com facho de farol, chão molhado
+  // com reflexo das criaturas e capa de tecido que tremula no lançamento.
+  // Só desenho: motor, física, IA e regras não mudam. Botão ✦ liga e desliga.
+  var FX_FILTER_OK=typeof CanvasRenderingContext2D!=='undefined'&&('filter' in CanvasRenderingContext2D.prototype);
+  var fxOn=(()=>{try{return localStorage.getItem('estilingado-fx')!=='0';}catch(_){return true;}})();
+  var fxBloomCanvas=null,fxFogCanvas=null,fxBloomOn=FX_FILTER_OK,fxSlowFrames=0,fxLastStamp=0;
+  var FX_PUDDLES=[[180,150,92,30],[300,470,120,34],[520,110,84,26],[700,420,128,36],[820,190,76,24],[470,520,70,20]];
+  function fxCanvas(w,h){const k=document.createElement('canvas');k.width=w;k.height=h;return k;}
+  function fxFogTexture(){
+    if(fxFogCanvas)return fxFogCanvas;
+    const W=480,H=300,k=fxCanvas(W,H),g=k.getContext('2d');let s=1234567;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    for(let i=0;i<64;i++){const x=rnd()*W,y=rnd()*H,r=30+rnd()*90,a=.05+rnd()*.08;
+      for(const dx of [-W,0,W])for(const dy of [-H,0,H]){const gr=g.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);gr.addColorStop(0,`rgba(168,214,236,${a})`);gr.addColorStop(1,'rgba(168,214,236,0)');g.fillStyle=gr;g.beginPath();g.arc(x+dx,y+dy,r,0,Math.PI*2);g.fill();}}
+    return fxFogCanvas=k;
+  }
+  function drawFxWetFloor(c,t){
+    c.save();
+    // poças com brilho que desliza devagar
+    for(const [x,y,rx,ry] of FX_PUDDLES){
+      const g=c.createRadialGradient(x,y,0,x,y,rx);g.addColorStop(0,'#9fdcff1c');g.addColorStop(.7,'#9fdcff0c');g.addColorStop(1,'#9fdcff00');
+      c.fillStyle=g;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill();
+      const sx=x+Math.sin((reducedMotion?0:t*.35)+x)*rx*.45;
+      c.globalCompositeOperation='screen';c.strokeStyle='#e8fbff22';c.lineWidth=1.2;c.beginPath();c.ellipse(sx,y-ry*.2,rx*.28,ry*.18,0,Math.PI*1.1,Math.PI*1.9);c.stroke();c.globalCompositeOperation='source-over';
+    }
+    // reflexo das criaturas no chão (espelhado, achatado e esmaecido)
+    const visualScale=testArenaActive?TEST_VISUAL_UNIT_SCALE:1,r=17*visualScale,off=C.radius*visualScale*1.7;
+    for(const u of game.units){if(!u.alive)continue;
+      const col=teamColor(u.team);
+      c.save();c.translate(u.x,u.y+off);c.scale(1,-.5);c.globalAlpha=.3;monsterArt(c,u.type,0,0,r,t,false);c.restore();
+      c.save();c.globalAlpha=.16;c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.ellipse(u.x,u.y+off,C.radius*visualScale+4,(C.radius*visualScale+4)*.5,0,0,Math.PI*2);c.stroke();c.restore();
+    }
+    for(const l of game.leaders){if(l.hp<=0)continue;const col=teamColor(l.team);const g=c.createRadialGradient(l.x,l.y+44,0,l.x,l.y+44,34);g.addColorStop(0,col+'30');g.addColorStop(1,col+'00');c.fillStyle=g;c.beginPath();c.ellipse(l.x,l.y+44,34,15,0,0,Math.PI*2);c.fill();}
+    c.restore();
+  }
+  function drawFxCape(c,t){
+    const trail=game.shot&&game.shot.trail;if(!trail||trail.length<3)return;
+    const actor=E.unit(game,game.shot.actorId);const pts=trail.slice();if(actor)pts.push({x:actor.x,y:actor.y});
+    const n=pts.length,col=teamColor(game.team),maxW=C.radius*.95,left=[],right=[];
+    for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];let dx=b.x-a.x,dy=b.y-a.y;const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
+      const k=i/(n-1),w=maxW*Math.pow(k,.7),flap=reducedMotion?0:Math.sin(t*20-i*.75)*maxW*.38*(1-k);
+      const nx=-dy,ny=dx,cx=pts[i].x+nx*flap,cy=pts[i].y+ny*flap;left.push([cx+nx*w,cy+ny*w]);right.push([cx-nx*w,cy-ny*w]);}
+    const tail=pts[0],head=pts[n-1],g=c.createLinearGradient(tail.x,tail.y,head.x,head.y);g.addColorStop(0,col+'00');g.addColorStop(.6,col+'40');g.addColorStop(1,col+'88');
+    c.save();c.fillStyle=g;c.beginPath();c.moveTo(left[0][0],left[0][1]);for(const p of left)c.lineTo(p[0],p[1]);for(let i=right.length-1;i>=0;i--)c.lineTo(right[i][0],right[i][1]);c.closePath();c.fill();
+    c.strokeStyle=col+'66';c.lineWidth=1;c.beginPath();for(let i=0;i<n;i+=3){c.moveTo(left[i][0],left[i][1]);c.lineTo(right[i][0],right[i][1]);}c.stroke();c.restore();
+  }
+  function drawFxFog(c,t){
+    // neblina rasteira: fica abaixo das criaturas, então elas continuam nítidas
+    const fog=fxFogTexture(),W=C.width,H=C.height,mt=reducedMotion?0:t;
+    c.save();c.beginPath();c.rect(C.left,C.top,C.right-C.left,C.bottom-C.top);c.clip();
+    for(const [speed,alpha,scale] of [[7,.22,1],[13,.14,1.35]]){const w=W*scale,h=H*scale,ox=(mt*speed)%w,oy=(mt*speed*.35)%h;c.globalAlpha=alpha;
+      for(const dx of [-ox,w-ox])for(const dy of [-oy,h-oy])c.drawImage(fog,dx,dy,w,h);}
+    c.restore();
+  }
+  function drawFxBeam(c,t){
+    // facho de farol que varre a arena devagar e "corta" a neblina
+    const mt=reducedMotion?0:t,ang=-.2+Math.sin(mt*.25)*.5,ox=C.left-60,oy=C.top-60,len=1150,spread=.1;
+    c.save();c.beginPath();c.rect(C.left,C.top,C.right-C.left,C.bottom-C.top);c.clip();c.globalCompositeOperation='screen';
+    const g=c.createRadialGradient(ox,oy,0,ox,oy,len);g.addColorStop(0,'#fff4d030');g.addColorStop(.45,'#fff4d00e');g.addColorStop(1,'#fff4d000');
+    c.fillStyle=g;c.beginPath();c.moveTo(ox,oy);c.arc(ox,oy,len,Math.PI/4+ang-spread,Math.PI/4+ang+spread);c.closePath();c.fill();
+    c.restore();
+  }
+  function fxPost(){
+    const now=performance.now();if(fxLastStamp){const dt=now-fxLastStamp;fxSlowFrames=dt>26?fxSlowFrames+1:Math.max(0,fxSlowFrames-2);if(fxSlowFrames>90)fxBloomOn=false;}fxLastStamp=now;
+    if(fxBloomOn){
+      if(!fxBloomCanvas)fxBloomCanvas=fxCanvas(480,300);const b=fxBloomCanvas.getContext('2d');
+      b.setTransform(1,0,0,1,0,0);b.globalCompositeOperation='copy';b.filter='brightness(.9) contrast(2.3) blur(4px)';b.drawImage(canvas,0,0,480,300);b.filter='none';
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='screen';ctx.globalAlpha=.75;ctx.drawImage(fxBloomCanvas,0,0,canvas.width,canvas.height);ctx.restore();
+    }
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);const w=canvas.width,h=canvas.height,v=ctx.createRadialGradient(w/2,h/2,h*.35,w/2,h/2,h*.95);v.addColorStop(0,'#00000000');v.addColorStop(1,'#00000073');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);ctx.restore();
+  }
+  function updateFxButton(){const b=$('fxBtn');if(!b)return;b.setAttribute('aria-pressed',String(fxOn));b.setAttribute('aria-label',fxOn?'Desligar visual cinematográfico':'Ligar visual cinematográfico');b.title=fxOn?'Visual cinematográfico ligado':'Visual cinematográfico desligado';}
   try { sound = localStorage.getItem('elo-sound') === 'true'; } catch (_) {}
   function toast(message) {
     $('toast').textContent = message; $('toast').classList.add('show');
@@ -2590,6 +2664,7 @@ dialog.sel .dupla{display:grid;gap:6px}dialog.sel .dupla .btn{font-size:21px}
   for(const modal of modals)modal.addEventListener('close',()=>{accumulator=0;updateHUD();});
   $('modeSelect').addEventListener('change',()=>{$('difficultySelect').disabled=$('modeSelect').value==='local';game.mode=$('modeSelect').value;updateHUD();});
   $('difficultySelect').addEventListener('change',()=>{game.difficulty=$('difficultySelect').value;updateHUD();});
+  $('fxBtn').addEventListener('click',()=>{fxOn=!fxOn;fxLastStamp=0;fxSlowFrames=0;fxBloomOn=FX_FILTER_OK;try{localStorage.setItem('estilingado-fx',fxOn?'1':'0');}catch(_){}updateFxButton();if(sound)tone('click');});updateFxButton();
   $('soundBtn').addEventListener('click',()=>{sound=!sound;unlockAudio();updateSound();try{localStorage.setItem('elo-sound',String(sound));}catch(_){}if(sound)tone('click');});
   $('fullBtn').addEventListener('click',async()=>{
     try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
@@ -2778,12 +2853,12 @@ dialog.sel .dupla{display:grid;gap:6px}dialog.sel .dupla .btn{font-size:21px}
       const {x:focusX,y:focusY,zoom}=cameraDirector;
       if(zoom>1.002){ctx.translate(C.width/2,C.height/2);ctx.scale(zoom,zoom);ctx.translate(-focusX,-focusY);}
     }
-    drawField(ctx,visualTime);drawTestBarriers(ctx);drawFurnaceLavas(ctx,visualTime);drawAnchorVortices(ctx,visualTime);
+    drawField(ctx,visualTime);if(fxOn){drawFxWetFloor(ctx,visualTime);drawFxFog(ctx,visualTime);}drawTestBarriers(ctx);drawFurnaceLavas(ctx,visualTime);drawAnchorVortices(ctx,visualTime);
     drawTutorialGuide(ctx);
     for(const l of game.leaders)drawLeader(ctx,l,visualTime);
-    if(game.phase==='moving'&&game.shot){const trail=game.shot.trail;for(let i=0;i<trail.length;i++){ctx.fillStyle=teamColor(game.team)+Math.round(15+i/trail.length*50).toString(16).padStart(2,'0');ctx.beginPath();ctx.arc(trail[i].x,trail[i].y,2+i/trail.length*6,0,Math.PI*2);ctx.fill();}}
+    if(game.phase==='moving'&&game.shot){if(fxOn)drawFxCape(ctx,visualTime);const trail=game.shot.trail;for(let i=0;i<trail.length;i++){ctx.fillStyle=teamColor(game.team)+Math.round(15+i/trail.length*50).toString(16).padStart(2,'0');ctx.beginPath();ctx.arc(trail[i].x,trail[i].y,2+i/trail.length*6,0,Math.PI*2);ctx.fill();}}
     if(drag){drawComboContactZones(ctx,preview);drawAim(ctx,drag,preview);}else if(aiAim&&game.phase==='planning')drawAim(ctx,aiAim,aiAim.preview,true);
-    drawEchoGhost(ctx);drawLullaTentacles(ctx);drawHammerLatch(ctx);drawUnits(ctx,visualTime);drawEffects(ctx);drawTestInspection();ctx.restore();updateTutorialHand();
+    drawEchoGhost(ctx);drawLullaTentacles(ctx);drawHammerLatch(ctx);drawUnits(ctx,visualTime);if(fxOn)drawFxBeam(ctx,visualTime);drawEffects(ctx);drawTestInspection();ctx.restore();if(fxOn)fxPost();updateTutorialHand();
   }
   function tutorialTag(c,text,x,y,color){
     c.save();c.font='bold 9px system-ui';c.textAlign='center';const w=Math.max(62,c.measureText(text).width+14);
@@ -3088,7 +3163,7 @@ dialog.sel .dupla{display:grid;gap:6px}dialog.sel .dupla .btn{font-size:21px}
   const tools = document.createElement('nav');
   tools.className = 'battle-tools';
   tools.setAttribute('aria-label', 'Controles da batalha');
-  tools.append(document.getElementById('sairBtn'), document.getElementById('soundBtn'), document.getElementById('pauseBtn'));
+  tools.append(document.getElementById('sairBtn'), document.getElementById('fxBtn'), document.getElementById('soundBtn'), document.getElementById('pauseBtn'));
   column.prepend(tools);
   const skills = document.querySelector('.skills-panel');
   skills.classList.add('battle-controls');

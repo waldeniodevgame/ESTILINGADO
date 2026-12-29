@@ -15,6 +15,12 @@
 - Diagnóstico visual de impacto.
 - HP por unidade e eliminação em 0 HP.
 
+## Visual cinematográfico na arena (29/12/2026)
+- Ideias de um reel de jogo 3D adaptadas para a arena 2D: brilho emissivo (bloom) nas luzes e nos golpes, neblina rasteira que se move devagar, facho de farol que varre a arena, chão molhado com poças e reflexo das criaturas, e uma capa de tecido que tremula atrás do monstro lançado.
+- Botão novo (✦) na barra da partida liga e desliga o efeito; a escolha fica salva no aparelho.
+- Se o aparelho ficar lento, o brilho se desliga sozinho. Com "reduzir movimento" do sistema, a neblina e o farol ficam parados.
+- Só desenho: motor, física, IA e regras não mudaram.
+
 ## Tela "Monte sua equipe" no visual da Masmorra (29/12/2026)
 - Seleção refeita: time em cima, ficha do monstro tocado, lista dos 16 e botão "Batalhar!" sempre visível, com arranjos próprios para celular em pé, celular deitado e computador.
 - Retratos usam a arte embutida de 256 px direto, em vez de um canvas de 54 px esticado.
