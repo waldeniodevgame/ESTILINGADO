@@ -21,6 +21,7 @@
 - Ajustes liga e desliga o som das batalhas.
 - "ELO ARENA" trocado por "ESTILINGADO" em todos os arquivos, menos em `TESTgordon/TESTE26gordon.html` (base histórica).
 - Motor, física, IA e regras não mudaram.
+- Correção: a batalha mostra "Carregando…" até os botões funcionarem; as duas imagens grandes embutidas viraram WebP e a página caiu de 6,3 MB para cerca de 1,8 MB.
 - Pendente: `tools/build-portal-unico.py` ainda espera o portal antigo.
 
 ## V0.4.1 — Hotfix do estilingue

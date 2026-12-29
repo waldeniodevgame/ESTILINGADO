@@ -192,6 +192,8 @@ dialog button{width:100%;max-width:240px;height:68px;margin:6px auto 0;font-size
   addEventListener('pageshow', () => { $('pontos').textContent = pontos() + ' pontos'; medir(); rodar(); });
   addEventListener('load', () => {
     for (const f of fundos) if (f.dataset.src) f.src = f.dataset.src;
+    /* Adianta a batalha enquanto a pessoa olha o menu. */
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', href: 'TESTgordon/BATALHA_CENTRALIZADA.html' }));
     for (const [arquivo] of MONSTROS) new Image().src = `assets/img/criaturas/${arquivo}.webp`;
   });
   /* Mesma vibração leve de toque que a batalha usa. */
