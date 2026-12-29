@@ -15,9 +15,9 @@
 - Diagnóstico visual de impacto.
 - HP por unidade e eliminação em 0 HP.
 
-## Menu inicial: Ilha (28/12/2026)
-- `index.html` virou uma ilha interativa: Arena, Treino e Taverna (2 jogadores); Ranking, Clã e Loja aparecem em obras.
-- Cada lugar entra direto no modo, por `BATALHA_CENTRALIZADA.html#jogar`, `#treino` e `#dupla`. Sem isso no endereço, a tela "Escolha como jogar" continua valendo.
+## Menu inicial: Masmorra (29/12/2026)
+- `index.html` virou um menu de masmorra: perfil, ajustes, seis monstros que se revezam em três cenários, Jogar, Treino e Dupla; Exército e Clã aparecem como "em breve".
+- Cada botão entra direto no modo, por `BATALHA_CENTRALIZADA.html#jogar`, `#treino` e `#dupla`. Sem isso no endereço, a tela "Escolha como jogar" continua valendo.
 - Ajustes liga e desliga o som das batalhas.
 - "ELO ARENA" trocado por "ESTILINGADO" em todos os arquivos, menos em `TESTgordon/TESTE26gordon.html` (base histórica).
 - Motor, física, IA e regras não mudaram.

@@ -1,6 +1,6 @@
 # ESTILINGADO — Mapa do portal mobile (02/11/2026)
 
-> **28/12/2026:** a entrada agora é a Ilha (`index.html`, com o CSS dentro dela). Arena, Treino e Taverna abrem a batalha em `#jogar`, `#treino` e `#dupla`. A tabela abaixo descreve o portal anterior.
+> **29/12/2026:** a entrada agora é o menu Masmorra (`index.html`, com o CSS dentro dele). Jogar, Treino e Dupla abrem a batalha em `#jogar`, `#treino` e `#dupla`. A tabela abaixo descreve o portal anterior.
 
 A entrada do portal é `/index.html`; CSS isolado em `/assets/css/portal.css`.
 
