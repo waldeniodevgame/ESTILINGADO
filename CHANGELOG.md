@@ -15,6 +15,15 @@
 - Diagnóstico visual de impacto.
 - HP por unidade e eliminação em 0 HP.
 
+## Tela "Monte sua equipe" no visual da Masmorra (29/12/2026)
+- Seleção refeita: time em cima, ficha do monstro tocado, lista dos 16 e botão "Batalhar!" sempre visível, com arranjos próprios para celular em pé, celular deitado e computador.
+- Retratos usam a arte embutida de 256 px direto, em vez de um canvas de 54 px esticado.
+- Tocar em um monstro mostra a ficha; com vaga livre ele já entra no time. Com o time cheio, toque em quem sai. Antes, a troca exigia tirar primeiro.
+- Comandante, modo, dificuldade, time rival e Arena de Teste ficam em janelas abertas pelo rodapé.
+- Botão de voltar ao menu dentro da partida e na pausa, com confirmação. A pausa ocupa a tela inteira (no celular os botões ficavam cortados).
+- Lições: o retrato não cobre mais o texto.
+- Motor, física, IA e regras não mudaram.
+
 ## Menu inicial: Masmorra (29/12/2026)
 - `index.html` virou um menu de masmorra: perfil, ajustes, seis monstros que se revezam em três cenários, Jogar, Treino e Dupla; Exército e Clã aparecem como "em breve".
 - Cada botão entra direto no modo, por `BATALHA_CENTRALIZADA.html#jogar`, `#treino` e `#dupla`. Sem isso no endereço, a tela "Escolha como jogar" continua valendo.

@@ -2,6 +2,8 @@
 
 > **29/12/2026:** a entrada agora é o menu Masmorra (`index.html`, com o CSS dentro dele). Jogar, Treino e Dupla abrem a batalha em `#jogar`, `#treino` e `#dupla`. A tabela abaixo descreve o portal anterior.
 
+> **29/12/2026, dentro da batalha:** em "Monte sua equipe", a seta volta ao menu e "?" abre as lições. Na partida, a casinha e a opção "Voltar ao menu" da pausa pedem confirmação e levam ao menu.
+
 A entrada do portal é `/index.html`; CSS isolado em `/assets/css/portal.css`.
 
 | Botão | Destino | Estado |
